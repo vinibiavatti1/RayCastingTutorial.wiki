@@ -7,5 +7,6 @@
   - [[Game Cycle]]
   - [[RayCasting]]
   - [[Movement]]
+  - [[Buffer]]
   - [[Textures]]
   - [[Sprites]]
