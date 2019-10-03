@@ -5,6 +5,6 @@
 <img src="https://steamcdn-a.akamaihd.net/steam/apps/2270/0000002413.600x338.jpg?t=1563294507" alt="Image of wolfstein 3D game" width="400px" height="300px"/>
 
 ### Hovertank 3D
-[Hovertank](https://en.wikipedia.org/wiki/Hovertank_3D) 3D is a vehicular combat game developed by [id Software](https://en.wikipedia.org/wiki/Id_Software). In the game, the player controls Brick Sledge, a mercenary hired by an unknown organization (referred to by the game as the "UFA") to rescue people from cities under the threat of nuclear attack.
+[Hovertank 3D](https://en.wikipedia.org/wiki/Hovertank_3D) is a vehicular combat game developed by [id Software](https://en.wikipedia.org/wiki/Id_Software). In the game, the player controls Brick Sledge, a mercenary hired by an unknown organization (referred to by the game as the "UFA") to rescue people from cities under the threat of nuclear attack.
 
 <img src="https://upload.wikimedia.org/wikipedia/en/6/6c/Hovertank_3D_screen.png" alt="Image of wolfstein 3D game" width="400px" height="300px"/>
