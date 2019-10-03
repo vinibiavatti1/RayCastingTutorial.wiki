@@ -1,5 +1,4 @@
 - [[Home]]
-- [[History]]
 - [[RayTrancing]]
 - [[Examples]]
 - Tutorial
