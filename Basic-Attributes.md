@@ -16,3 +16,78 @@ The first thing to do is define some attributes that will be used to create the 
 |RayCasting increment angle|The value to increment for each ray in relation of the screen width|Player FOV / Screen width|
 |RayCasting precision|The amout of every ray position to check the wall (higher the value, more iterations) for each ray|64 is a good value|
 |Map|The integer matrix to be the map|(Check the code for the value)|
+|Screen|The canvas element|Created at runtime|
+|Screen Context|the context of the canvas element|Get at runtime|
+
+### Code
+
+To define these values in the code (javascript), we can use an object for all values to be more organized. Some values need to be calculated, so, the null value will be used for these.
+
+```js
+// Data
+let data = {
+    screen: {
+        width: 640,
+        height: 480,
+        halfWidth: null,
+        halfHeight: null
+    },
+    rayCasting: {
+        incrementAngle: null,
+        precision: 64
+    },
+    player: {
+        fov: 60,
+        halfFov: null,
+        x: 2,
+        y: 2,
+        angle: 90
+    },
+    map: [
+        [1,1,1,1,1,1,1,1,1,1],
+        [1,0,0,0,0,0,0,0,0,1],
+        [1,0,0,0,0,0,0,0,0,1],
+        [1,0,0,1,1,0,1,0,0,1],
+        [1,0,0,1,0,0,1,0,0,1],
+        [1,0,0,1,0,0,1,0,0,1],
+        [1,0,0,1,0,1,1,0,0,1],
+        [1,0,0,0,0,0,0,0,0,1],
+        [1,0,0,0,0,0,0,0,0,1],
+        [1,1,1,1,1,1,1,1,1,1],
+    ]
+}
+```
+
+> Note: You can use these values as separated variables. I put these in an object to organize it and be easier to access the values.
+
+### Calculated values
+
+For calculated values, we will define this code after the object defined.
+
+```js
+// Calculated data
+data.screen.halfWidth = data.screen.width / 2;
+data.screen.halfHeight = data.screen.height / 2;
+data.rayCasting.incrementAngle = data.player.fov / data.screen.width;
+data.player.halfFov = data.player.fov / 2;
+```
+
+### Canvas creation
+
+The canvas is the element that will be used to draw the projection. In this tutorial, we will create the canvas at runtime, but you can create the canvas element in your HTML page. It is up to you. This code creates the canvas with the specified screen width and height, and get the context of the element.
+
+```js
+// Canvas
+const screen = document.createElement('canvas');
+screen.width = data.screen.width;
+screen.height = data.screen.height;
+screen.style.border = "1px solid black";
+document.body.appendChild(screen);
+
+// Canvas context
+const screenContext = screen.getContext("2d");
+```
+
+Well done. Our values are defined and we can go to the next part of the tutorial!
+
+- Next: [[Game Cycle]] 
