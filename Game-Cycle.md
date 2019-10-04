@@ -38,3 +38,8 @@ function main() {
     }, data.render.dalay);
 }
 ```
+
+Good! The next step is the most important step of the entire tutorial. This is the source logic of RayCasting. Good luck!
+
+- Next: [[RayCasting]]
+- Previous: [[Attributes]]
