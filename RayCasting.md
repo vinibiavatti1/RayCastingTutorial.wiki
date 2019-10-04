@@ -30,7 +30,9 @@ function rayCasting() {
 }
 ```
 
-The next steps will be created inside the ray loop, and before the ray angle increment. Tthe first coordinates of the ray is the the same of the player coodinates. We will create an object with these values to be more organized.
+**Important**: The next steps will be created inside the ray loop, and before the ray angle increment. 
+
+The first coordinates of the ray is the the same of the player coodinates. We will create an object with these values to be more organized.
 
 ```js
 // Ray data
