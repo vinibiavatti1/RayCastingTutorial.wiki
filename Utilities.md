@@ -9,7 +9,7 @@ With the formula as base, we will create the function:
 ```js
 /**
  * Cast degree to radian
- * @param {degree} degree 
+ * @param {Number} degree 
  */
 function degreeToRadians(degree) {
     let pi = Math.PI;
