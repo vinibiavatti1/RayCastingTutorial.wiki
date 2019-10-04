@@ -6,6 +6,7 @@
   - [[Files]]
   - [[Basic Attributes]]
   - [[Game Cycle]]
+  - [[Utilities]]
   - [[RayCasting]]
   - [[Movement]]
   - [[Fisheye fix]]
