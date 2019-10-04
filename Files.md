@@ -4,7 +4,7 @@ We will use HTML and Javascript to create the projection so, we will need to hav
 
 > Note: You dont need to define anything in the body element because the canvas will be created at runtime. So, if you want to create the canvas already in the HTML directly, you can! It is up to you.
 
-File: raycasting.html
+File: `raycasting.html`
 
 ```html
 <!DOCTYPE html>
@@ -22,7 +22,7 @@ File: raycasting.html
 </html>
 ```
 
-Note that the raycasting.js file not exists yet so, lets create this too. This file will has the raycasting logic and everything we need to create the RayCasting projection. Create an empty raycasting.js file in the same directory of your html page.
+Note that the `raycasting.js` file not exists yet so, lets create this too. This file will has the raycasting logic and everything we need to create the RayCasting projection. Create an empty `raycasting.js` file in the same directory of your html page.
 
 Ok, with the files created, you can go to the next tutorial part!
 
