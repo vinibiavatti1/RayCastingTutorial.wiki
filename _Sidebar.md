@@ -6,7 +6,7 @@
   - [[Game Cycle]]
   - [[RayCasting]]
   - [[Movement]]
-  - [[Fish eye fix]]
+  - [[Fisheye fix]]
 - Intermediary Tutorial
   - [[Intermediary Attributes]]
   - [[Scale]]
