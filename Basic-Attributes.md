@@ -1,6 +1,6 @@
 ### Attributes
 
-The first thing to do is define some attributes that will be used to create the projection. The table below list the attributes used for this tutorial:
+To start scripting, the first thing to do is define some attributes that will be used to create the projection. The table below list the attributes used for this tutorial:
 
 |Attribute|Description|Value|
 |---|---|---|
