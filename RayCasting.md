@@ -21,6 +21,8 @@ function rayCasting() {
     let rayAngle = data.player.angle - data.player.halfFov;
 
     for(let rayCount = 0; rayCount < data.screen.width; rayCount++) {
+        
+        // ...
 
         // Increment
         rayAngle += data.rayCasting.incrementAngle;
@@ -28,3 +30,25 @@ function rayCasting() {
 }
 ```
 
+The next steps will be created inside the ray loop, and before the ray angle increment. Tthe first coordinates of the ray is the the same of the player coodinates. We will create an object with these values to be more organized.
+
+```js
+// Ray data
+let ray = {
+    x: data.player.x,
+    y: data.player.y
+}
+```
+
+To discover the next coordinates of the actual ray, we have to calculate this based in the ray angle. For this step, we will use the functions `Math.sin` and `Math.cos`. These functions will give to usthe increment values to give for the ray to follow forward. In this step we will use the precision attribute too, to control the interval of each position of the ray. The `sin` and `cos` give us float values, but we can divide these values with the precision to turn these values 
+smaller.
+
+> Note: The higher value of the precision, more checkings will be executed  and more positions the ray will have.
+
+> Note: We need to use the `degreeToRadians()` function in this step because the trigonometry functions work with radians values type.
+
+```js
+// Ray path incrementers
+let rayCos = Math.cos(degreeToRadians(rayAngle)) / data.rayCasting.precision;
+let raySin = Math.sin(degreeToRadians(rayAngle)) / data.rayCasting.precision;
+```
