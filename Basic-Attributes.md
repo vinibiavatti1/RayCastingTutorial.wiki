@@ -17,7 +17,7 @@ The first thing to do is define some attributes that will be used to create the 
 |RayCasting precision|The amout of every ray position to check the wall (higher the value, more iterations) for each ray|64 is a good value|
 |Map|The integer matrix to be the map|(Check the code for the value)|
 |Screen|The canvas element|Created at runtime|
-|Screen Context|the context of the canvas element|Get at runtime|
+|Screen Context|the context of the canvas element|Got at runtime|
 
 ### Code
 
