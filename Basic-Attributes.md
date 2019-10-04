@@ -8,6 +8,7 @@ To start scripting, the first thing to do is define some attributes that will be
 |Screen height|The height of the screen|480|
 |Screen half width|The screen width divided by 2|Screen width / 2|
 |Screen half height|The screen height divided by 2|Screen height / 2|
+|Render delay|The delay time for every render iteration|30 milliseconds|
 |Player FOV|The field of view of the player. Normally, the value for games is 60. (In real case, humans have a FOV of 90 but this is not pretty good for 2D screens)|60|
 |Player Half FOV|The FOV divided by 2||
 |Player X|The x coordinate of the player|2|
