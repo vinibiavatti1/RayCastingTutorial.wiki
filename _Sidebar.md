@@ -1,12 +1,16 @@
 - [[Home]]
 - [[RayTrancing]]
 - [[Examples]]
-- Tutorial
-  - [[Attributes]]
+- Basic Tutorial
+  - [[Basic Attributes]]
   - [[Game Cycle]]
   - [[RayCasting]]
   - [[Movement]]
-  - [[Buffer]]
+- Intermediary Tutorial
+  - [[Intermediary Attributes]]
   - [[Memory Textures]]
+- Advanced Tutorial
+  - [[Advanced Attributes]]
+  - [[Buffer]]
   - [[Textures]]
   - [[Sprites]]
