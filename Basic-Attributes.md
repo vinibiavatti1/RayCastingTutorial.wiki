@@ -21,7 +21,7 @@ To start scripting, the first thing to do is define some attributes that will be
 
 ### Code
 
-We will work with the raycasting.js file now. To define these values in the code (javascript), we can use an object for all values to be more organized. Some values need to be calculated, so, the null value will be used for these.
+We will work with the `raycasting.js` file now. To define these values in the code (javascript), we can use an object for all values to be more organized. Some values need to be calculated, so, the null value will be used for these.
 
 ```js
 // Data
