@@ -37,5 +37,3 @@ So, basically, we will draw just lines!
 ### Result
 
 The result that we will get from this tutorial is the image below. This is a little strange, but it can be a good initial RayCasting implementation to understand the logic.
-
-<img src="https://uploaddeimagens.com.br/images/002/395/519/full/RayCasting_Basic_Result.gif?1570157205" alt="Result of the basic implementation of RayCasting" width="400" height="300" />
