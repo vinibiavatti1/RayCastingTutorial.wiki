@@ -33,6 +33,9 @@ let data = {
         halfWidth: null,
         halfHeight: null
     },
+    render: {
+        delay: 30
+    },
     rayCasting: {
         incrementAngle: null,
         precision: 64
