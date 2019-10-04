@@ -8,6 +8,7 @@
   - [[Movement]]
 - Intermediary Tutorial
   - [[Intermediary Attributes]]
+  - [[Scale]]
   - [[Memory Textures]]
 - Advanced Tutorial
   - [[Advanced Attributes]]
