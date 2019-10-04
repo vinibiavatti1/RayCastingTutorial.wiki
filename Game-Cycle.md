@@ -1,6 +1,6 @@
 ### Loop
 
-The RayCasting need to be redrawed for every render iteration. In this step, we will create a simple thing that will be just the loop render creation, and the most important function of the tutorial, the RayCasting function. Other function we need also to create is the clear screen function, to clear the draw and do it again. 
+The RayCasting projection needs to be redrawed for every render iteration. In this step, we will create a simple thing that will be just the loop render creation, and the most important function of the tutorial, the RayCasting function. Other function we need also to create is the clear screen function, to clear the draw and do it again. 
 
 Create the `rayCasting()` function. This function will not have the logic yet:
 
