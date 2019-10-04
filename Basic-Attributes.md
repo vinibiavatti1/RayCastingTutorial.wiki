@@ -94,5 +94,5 @@ const screenContext = screen.getContext("2d");
 
 Well done. Our values are defined and we can go to the next part of the tutorial!
 
-- Next: [[Game Cycle]] 
+- Next: [[Utilities]] 
 - Previous: [[Files]]
