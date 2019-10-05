@@ -50,7 +50,7 @@ To create the key event, we will put the listener to the document of the page. T
  * Movement Event
  */
 document.addEventListener('keydown', (event) => {
-}
+});
 ```
 
 After the event initialization, we will get the key code that was pressed. The key code will be inside the `event` parameter. The code is representad as a string, the same string of our `data.key` attribute. The second thing is check what is the key, and do the logic in relation of the table above.
@@ -71,7 +71,7 @@ document.addEventListener('keydown', (event) => {
     } else if(keyCode === data.key.right) {
 
     }
-}
+});
 ```
 
 For the up and down logic, we need to get the `sin` and `cos` of the player angle to discover the player direction and what we need to increment for the player coordinates to move the player. In this step, we will divide the `sin` and `cos` values with the player movement speed.
@@ -98,7 +98,7 @@ For the left and right movement, we simple increment or decrement the angle of t
 
 ```js
 // ...
-if(keyCode === data.key.left) {
+} else if(keyCode === data.key.left) {
     data.player.angle -= data.player.speed.rotation;
 } else if(keyCode === data.key.right) {
     data.player.angle += data.player.speed.rotation;
@@ -115,6 +115,8 @@ if(keyCode === data.key.up) {
     let playerSin = Math.sin(degreeToRadians(data.player.angle)) / data.player.speed.movement;
     let newX = data.player.x + playerCos;
     let newY = data.player.y + playerSin;
+
+    // Collision test
     if(data.map[Math.floor(newY)][Math.floor(newX)] == 0) {
         data.player.x = newX;
         data.player.y = newY;
@@ -124,6 +126,8 @@ if(keyCode === data.key.up) {
     let playerSin = Math.sin(degreeToRadians(data.player.angle)) / data.player.speed.movement;
     let newX = data.player.x - playerCos;
     let newY = data.player.y - playerSin;
+
+    // Collision test
     if(data.map[Math.floor(newY)][Math.floor(newX)] == 0) {
         data.player.x = newX;
         data.player.y = newY;
@@ -137,6 +141,40 @@ if(keyCode === data.key.up) {
 The result code of this step is:
 
 ```js
+/**
+ * Movement Event
+ */
+document.addEventListener('keydown', (event) => {
+    let keyCode = event.code;
+
+    if(keyCode === data.key.up) {
+        let playerCos = Math.cos(degreeToRadians(data.player.angle)) / data.player.speed.movement;
+        let playerSin = Math.sin(degreeToRadians(data.player.angle)) / data.player.speed.movement;
+        let newX = data.player.x + playerCos;
+        let newY = data.player.y + playerSin;
+
+        // Collision test
+        if(data.map[Math.floor(newY)][Math.floor(newX)] == 0) {
+            data.player.x = newX;
+            data.player.y = newY;
+        }
+    } else if(keyCode === data.key.down) {
+        let playerCos = Math.cos(degreeToRadians(data.player.angle)) / data.player.speed.movement;
+        let playerSin = Math.sin(degreeToRadians(data.player.angle)) / data.player.speed.movement;
+        let newX = data.player.x - playerCos;
+        let newY = data.player.y - playerSin;
+
+        // Collision test
+        if(data.map[Math.floor(newY)][Math.floor(newX)] == 0) {
+            data.player.x = newX;
+            data.player.y = newY;
+        }
+    } else if(keyCode === data.key.left) {
+        data.player.angle -= data.player.speed.rotation;
+    } else if(keyCode === data.key.right) {
+        data.player.angle += data.player.speed.rotation;
+    } 
+});
 ```
 
 Congratulations! Now we can move our player!
