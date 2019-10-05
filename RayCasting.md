@@ -94,3 +94,22 @@ With the distance we have to define the wall height. The wall height will be use
 // Wall height
 let wallHeight = Math.floor(data.screen.halfHeight / distance);
 ```
+
+The wall height will be used to draw the stripes. This step is divided by three operations.
+
+- Draw the ceiling (From screen top to screen half height minus wall height)
+- Draw the wall (From screen half height minus wall height to screen half height plus wall height)
+- Draw the floor (From screen half height plus wall height to screen bottom)
+
+I recomend to follow this image to create the logic:
+
+<img src="https://uploaddeimagens.com.br/images/002/397/876/full/RayCasting_Strip_Example_Tutorial.png?1570238905" width="500" height="300" alt="Image example of the stripes of RayCasting canvas">
+
+The colors used for this tutorial can be others. For this tutorial preset colors were used.
+
+```js
+// Draw
+drawLine(rayCount, 0, rayCount, data.screen.halfHeight - wallHeight, "cyan");
+drawLine(rayCount, data.screen.halfHeight - wallHeight, rayCount, data.screen.halfHeight + wallHeight, "red");
+drawLine(rayCount, data.screen.halfHeight + wallHeight, rayCount, data.screen.height, "green");
+```
