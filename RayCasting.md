@@ -42,7 +42,7 @@ let ray = {
 }
 ```
 
-To discover the next coordinates of the actual ray, we have to calculate this based in the ray angle. For this step, we will use the functions `Math.sin` and `Math.cos`. These functions will give to usthe increment values to give for the ray to follow forward. In this step we will use the precision attribute too, to control the interval of each position of the ray. The `sin` and `cos` give us float values, but we can divide these values with the precision to turn these values 
+To discover the next coordinates of the actual ray, we have to calculate this based in the ray angle. For this step, we will use the functions `Math.sin()` and `Math.cos()`. These functions will give to usthe increment values to give for the ray to follow forward. In this step we will use the precision attribute too, to control the interval of each position of the ray. The `sin` and `cos` give us float values, but we can divide these values with the precision to turn these values 
 smaller.
 
 > Note: The higher value of the precision, more checkings will be executed  and more positions the ray will have.
@@ -53,4 +53,35 @@ smaller.
 // Ray path incrementers
 let rayCos = Math.cos(degreeToRadians(rayAngle)) / data.rayCasting.precision;
 let raySin = Math.sin(degreeToRadians(rayAngle)) / data.rayCasting.precision;
+```
+
+The next step is the wall checking. We have to increment the `rayCos` and `raySin` to `x` and `y` ray coordinates until find a wall in the map. So, in this step we need a loop.
+
+> Remember that the matrix positions are represented in integer coodinates. The ray positions incremented with the `cos` and `sin` will be float values and we need to convert these values to integer type. The function used for it is `Math.floor()`
+
+```js
+// Wall checking
+let wall = 0;
+while(wall == 0) {
+    ray.x += rayCos;
+    ray.y += raySin;
+    wall = data.map[Math.floor(ray.y)][Math.floor(ray.x)];
+}
+```
+
+When the ray collides with some wall, the loop will be stopped and we will have the ray coordinates updated with the wall position. The RayCasting distance is calculated in this step, to know the strip size that we will need to draw. If the wall is near, the distance will be lower then the drawed line will be bigger. If the wall is far, the distance will be bigger then the drawed line will be smaller.
+
+For the distance calc we will use the [Pythagoras Theorem](https://en.wikipedia.org/wiki/Pythagorean_theorem). This formula will be used with the player coodinates and the ray coordinates of the wall.
+
+Pythagoras Theorem: `a² + b² = c²`
+
+In our logic: `a² = (player x - ray x)² + (player y - ray y)²`
+
+In code: `Math.sqrt( Math.pow( data.player.x - ray.x, 2 ) + Math.pow( data.player.y - ray.y, 2 ) );`
+
+The code will be:
+
+```js
+// Pythagoras theorem
+let distance = Math.sqrt(Math.pow(data.player.x - ray.x, 2) + Math.pow(data.player.y - ray.y, 2));
 ```
