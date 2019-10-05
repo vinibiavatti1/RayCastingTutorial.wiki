@@ -16,7 +16,7 @@ To start scripting, the first thing to do is define some attributes that will be
 |Player angle|The angle for the player view direction|90|
 |RayCasting increment angle|The value to increment for each ray in relation of the screen width|Player FOV / Screen width|
 |RayCasting precision|The amout of every ray position to check the wall (higher the value, more iterations) for each ray|64 is a good value|
-|Level Map|The integer matrix to be the map. **Important**: This map needs to be rounded with wall value, otherwise our RayCasting logic will get out of the matrix bounds|(Check the code for the value)|
+|Level map|The integer matrix to be the map. **Important**: This map needs to be rounded with wall value, otherwise our RayCasting logic will get out of the matrix bounds|(Check the code for the value)|
 |Level entity|The entities of the level map. 0 (zero) for empty space, 1 (one) for walls|(Check the code for the value)|
 |Screen|The canvas element|Created at runtime|
 |Screen Context|the context of the canvas element|Got at runtime|
