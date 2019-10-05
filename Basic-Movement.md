@@ -117,7 +117,7 @@ if(keyCode === data.key.up) {
     let newY = data.player.y + playerSin;
 
     // Collision test
-    if(data.map[Math.floor(newY)][Math.floor(newX)] == 0) {
+    if(data.map[Math.floor(newY)][Math.floor(newX)] == data.level.entity.empty) {
         data.player.x = newX;
         data.player.y = newY;
     }
@@ -128,7 +128,7 @@ if(keyCode === data.key.up) {
     let newY = data.player.y - playerSin;
 
     // Collision test
-    if(data.map[Math.floor(newY)][Math.floor(newX)] == 0) {
+    if(data.map[Math.floor(newY)][Math.floor(newX)] == data.level.entity.empty) {
         data.player.x = newX;
         data.player.y = newY;
     }
@@ -154,7 +154,7 @@ document.addEventListener('keydown', (event) => {
         let newY = data.player.y + playerSin;
 
         // Collision test
-        if(data.map[Math.floor(newY)][Math.floor(newX)] == 0) {
+        if(data.map[Math.floor(newY)][Math.floor(newX)] == data.level.entity.empty) {
             data.player.x = newX;
             data.player.y = newY;
         }
@@ -165,7 +165,7 @@ document.addEventListener('keydown', (event) => {
         let newY = data.player.y - playerSin;
 
         // Collision test
-        if(data.map[Math.floor(newY)][Math.floor(newX)] == 0) {
+        if(data.map[Math.floor(newY)][Math.floor(newX)] == data.level.entity.empty) {
             data.player.x = newX;
             data.player.y = newY;
         }
