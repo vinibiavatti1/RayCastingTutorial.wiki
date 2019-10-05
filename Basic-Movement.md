@@ -141,5 +141,5 @@ The result code of this step is:
 
 Congratulations! Now we can move our player!
 
-- Next: [[]]
+- Next: [[Fisheye fix]]
 - Previous: [[]]
