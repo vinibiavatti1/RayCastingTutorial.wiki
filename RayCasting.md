@@ -57,7 +57,7 @@ let raySin = Math.sin(degreeToRadians(rayAngle)) / data.rayCasting.precision;
 
 The next step is the wall checking. We have to increment the `rayCos` and `raySin` to `x` and `y` ray coordinates until find a wall in the map. So, in this step we need a loop.
 
-> Remember that the matrix positions are represented in integer coodinates. The ray positions incremented with the `cos` and `sin` will be float values and we need to convert these values to integer type. The function used for it is `Math.floor()`
+> Note: Remember that the matrix positions are represented in integer coodinates. The ray positions incremented with the `cos` and `sin` will be float values and we need to convert these values to integer type. The function used for it is `Math.floor()`
 
 ```js
 // Wall checking
@@ -75,7 +75,7 @@ For the distance calc we will use the [Pythagoras Theorem](https://en.wikipedia.
 
 Pythagoras Theorem: `a² + b² = c²`
 
-In our logic: `a² = (player x - ray x)² + (player y - ray y)²`
+In our logic: `distance² = (player x - ray x)² + (player y - ray y)²`
 
 In code: `Math.sqrt( Math.pow( data.player.x - ray.x, 2 ) + Math.pow( data.player.y - ray.y, 2 ) );`
 
@@ -84,4 +84,15 @@ The code will be:
 ```js
 // Pythagoras theorem
 let distance = Math.sqrt(Math.pow(data.player.x - ray.x, 2) + Math.pow(data.player.y - ray.y, 2));
+```
+
+With the distance we have to define the wall height. The wall height will be used to draw the strip in the canvas. We cannot use the distance directally because we need the reversed value. To bigger distance, smaller strip. To reverse the value we can divide the distance value with the `data.screen.halfHeight`. This value will define the same size for the width, height and length.
+
+> Note: The `wallHeight` value will be used to draw the strip in the canvas. The canvas drawer methods spect integer values so, we need to converted the value with `Math.floor`.
+
+> Hint: The canvas drawer methods accept float values, but in our case it will not be a good practice
+
+```js
+// Wall height
+let wallHeight = Math.floor(data.screen.halfHeight / distance);
 ```
