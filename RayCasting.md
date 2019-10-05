@@ -121,10 +121,49 @@ This is all! Now, you can put your code to run! To do it, just open the HTML fil
 See below for entire code of this tutorial step. 
 
 ```js
+/**
+ * Raycasting logic
+ */
+function rayCasting() {
+    let rayAngle = data.player.angle - data.player.halfFov;
+    for(let rayCount = 0; rayCount < data.screen.width; rayCount++) {
+        
+        // Ray data
+        let ray = {
+            x: data.player.x,
+            y: data.player.y
+        }
 
+        // Ray path incrementers
+        let rayCos = Math.cos(degreeToRadians(rayAngle)) / data.rayCasting.precision;
+        let raySin = Math.sin(degreeToRadians(rayAngle)) / data.rayCasting.precision;
+        
+        // Wall finder
+        let wall = 0;
+        while(wall == 0) {
+            ray.x += rayCos;
+            ray.y += raySin;
+            wall = data.map[Math.floor(ray.y)][Math.floor(ray.x)];
+        }
+
+        // Pythagoras theorem
+        let distance = Math.sqrt(Math.pow(data.player.x - ray.x, 2) + Math.pow(data.player.y - ray.y, 2));
+
+        // Wall height
+        let wallHeight = Math.floor(data.screen.halfHeight / distance);
+
+        // Draw
+        drawLine(rayCount, 0, rayCount, data.screen.halfHeight - wallHeight, "cyan");
+        drawLine(rayCount, data.screen.halfHeight - wallHeight, rayCount, data.screen.halfHeight + wallHeight, "red");
+        drawLine(rayCount, data.screen.halfHeight + wallHeight, rayCount, data.screen.height, "green");
+
+        // Increment
+        rayAngle += data.rayCasting.incrementAngle;
+    }
+}
 ```
 
 Go to the next tutorial to improve your projection.
 
-- Next: [[a]]
-- Previous: [[a]]
+- Next: [[Game Cycle]]
+- Previous: [[Movement]]
