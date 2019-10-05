@@ -1,4 +1,4 @@
-### Starting
+### RayCasting
 
 This is the most important page of the tutorial. To start our logic, we need to know some concepts with the `player angle`, `player FOV` and `Screen width`. 
 
