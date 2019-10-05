@@ -105,7 +105,7 @@ I recomend to follow this image to create the logic:
 
 <img src="https://uploaddeimagens.com.br/images/002/397/876/full/RayCasting_Strip_Example_Tutorial.png?1570238905" width="500" height="300" alt="Image example of the stripes of RayCasting canvas">
 
-The colors used for this tutorial can be others. For this tutorial preset colors were used.
+The colors used for this tutorial can be others. For this tutorial preset colors were used. To be easier, we will use the draw function that we created in the [[Utilities]] tutorial.
 
 ```js
 // Draw
@@ -113,3 +113,18 @@ drawLine(rayCount, 0, rayCount, data.screen.halfHeight - wallHeight, "cyan");
 drawLine(rayCount, data.screen.halfHeight - wallHeight, rayCount, data.screen.halfHeight + wallHeight, "red");
 drawLine(rayCount, data.screen.halfHeight + wallHeight, rayCount, data.screen.height, "green");
 ```
+
+This is all! Now, you can put your code to run! To do it, just open the HTML file in you browser and see your RayCasting working! 
+
+### Code
+
+See below for entire code of this tutorial step. 
+
+```js
+
+```
+
+Go to the next tutorial to improve your projection.
+
+- Next: [[a]]
+- Previous: [[a]]
