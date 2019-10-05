@@ -8,7 +8,7 @@
   - [[Utilities]]
   - [[Game Cycle]]
   - [[RayCasting]]
-  - [[Movement]]
+  - [[Basic Movement]]
   - [[Fisheye fix]]
   - [[Result code]]
 - Intermediary Tutorial
@@ -16,6 +16,7 @@
   - [[Intermediary Attributes]]
   - [[Scale]]
   - [[Memory Textures]]
+  - [[Intermediary Movement]]
 - Advanced Tutorial
   - [[Advanced Introduction]]
   - [[Advanced Attributes]]
