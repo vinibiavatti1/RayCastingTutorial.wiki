@@ -101,7 +101,7 @@ The wall height will be used to draw the stripes. This step is divided by three 
 - Draw the wall (From screen half height minus wall height to screen half height plus wall height)
 - Draw the floor (From screen half height plus wall height to screen bottom)
 
-I recomend to follow this image to create the logic:
+I recommend to follow this image to create the logic:
 
 <img src="https://uploaddeimagens.com.br/images/002/397/876/full/RayCasting_Strip_Example_Tutorial.png?1570238905" width="500" height="300" alt="Image example of the stripes of RayCasting canvas">
 
