@@ -165,5 +165,5 @@ function rayCasting() {
 
 Go to the next tutorial to improve your projection.
 
-- Next: [[Game Cycle]]
-- Previous: [[Movement]]
+- Next: [[Basic Movement]]
+- Previous: [[Game Cycle]]
