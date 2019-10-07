@@ -47,8 +47,8 @@ data.projection.halfHeight = data.projection.height / 2;
 Good! Now, we have to set the scale of the canvas to render the image with the correct size we want. If we dont do this step, the rendered image will have the projection size. In the canvas creation step, we will add the scale configuration to the screen context:
 
 ```js
-// Canvas creation
-// ...
+// Canvas context
+const screenContext = screen.getContext("2d");
 screenContext.scale(data.screen.scale, data.screen.scale);
 ```
 
