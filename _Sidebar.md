@@ -13,7 +13,6 @@
   - [[Result code]]
 - Intermediary Tutorial
   - [[Intermediary Introduction]]
-  - [[Intermediary Attributes]]
   - [[Scale]]
   - [[Memory Textures]]
   - [[Intermediary Movement]]
