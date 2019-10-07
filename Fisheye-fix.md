@@ -11,6 +11,8 @@ Formula: `distance = distorted distance * Math.cos(ray angle - player angle)`
 This formula will be applied after get the distance in `rayCasting()` function. The code will be:
 
 ```js
+// ...
+
 // Pythagoras theorem
 let distance = Math.sqrt(Math.pow(data.player.x - ray.x, 2) + Math.pow(data.player.y - ray.y, 2));
 
@@ -19,6 +21,8 @@ distance = distance * Math.cos(degreeToRadians(rayAngle - data.player.angle));
 
 // Wall height
 let wallHeight = Math.floor(data.projection.halfHeight / distance);
+
+// ...
 ```
 
 After this fix, you can check the result running the code fixed.
