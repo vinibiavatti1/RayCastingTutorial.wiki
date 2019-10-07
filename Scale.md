@@ -34,7 +34,7 @@ let data = {
 // ...
 ```
 
-We use `null` values for the projection because these values will be calculed based on screen attributes. The calcs that will give the projection values are:
+We use `null` values for the projection because these values will be calculed based on screen attributes. Now, we will make the calcs of the attributes created before. Other thing we will do is define the `incrementAngle` of the rays of RayCasting to consider the projection width.
 
 ```js
 // Calculated data
@@ -43,6 +43,7 @@ data.projection.width = data.screen.width / data.screen.scale;
 data.projection.height = data.screen.height / data.screen.scale;
 data.projection.halfWidth = data.projection.width / 2;
 data.projection.halfHeight = data.projection.height / 2;
+data.rayCasting.incrementAngle = data.player.fov / data.projection.width;
 ```
 
 Good! Now, we have to set the scale of the canvas to render the image with the correct size we want. If we dont do this step, the rendered image will have the projection size. In the canvas creation step, we will add the scale configuration to the screen context:
