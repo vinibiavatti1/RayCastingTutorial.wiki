@@ -15,10 +15,9 @@
   - [[Intermediary Introduction]]
   - [[Scale]]
   - [[Memory Textures]]
+  - [[Textures]]
   - [[Intermediary Movement]]
 - Advanced Tutorial
   - [[Advanced Introduction]]
-  - [[Advanced Attributes]]
   - [[Buffer]]
-  - [[Textures]]
   - [[Sprites]]
