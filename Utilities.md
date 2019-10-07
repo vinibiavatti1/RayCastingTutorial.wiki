@@ -39,5 +39,5 @@ function drawLine(x1, y1, x2, y2, cssColor) {
 
 Now, we have everything we need to start the RayCasting logic.
 
-- Next: [[RayCasting]]
+- Next: [[Game Cycle]]
 - Previous: [[Basic Attributes]]
