@@ -160,3 +160,71 @@ function drawTexture(x, wallHeight, texturePositionX, texture) {
     }
 }
 ```
+
+The last thing to do is just change the wall drawer of our `rayCasting()` function to use the `drawTexture()` function. Let's enjoy and change the old colors we used to render the ceiling and floor to better colors. 
+
+```js
+// ...
+
+// Draw
+drawLine(rayCount, 0, rayCount, data.projection.halfHeight - wallHeight, "black");
+drawTexture(rayCount, wallHeight, texturePositionX, texture);
+drawLine(rayCount, data.projection.halfHeight + wallHeight, rayCount, data.projection.height, "rgb(95, 87, 79)");
+
+// ...
+```
+
+Congratulations! We can text our texture processing now running the code!
+
+### Result
+
+<img src="https://uploaddeimagens.com.br/images/002/403/186/full/RayCasting_Texture_result_example.png?1570487859" width="400px" height="300" alt="Example of RayCasting with textures on the walls" />
+
+### Code
+
+The entire code of this step is:
+
+```js
+/**
+ * Raycasting logic
+ */
+function rayCasting() {
+
+    // ...
+
+    // Get texture
+    let texture = data.textures[wall - 1];
+
+    // Calcule texture position
+    let texturePositionX = Math.floor((texture.width * (ray.x + ray.y)) % texture.width);
+
+    // Draw
+    drawLine(rayCount, 0, rayCount, data.projection.halfHeight - wallHeight, "black");
+    drawTexture(rayCount, wallHeight, texturePositionX, texture);
+    drawLine(rayCount, data.projection.halfHeight + wallHeight, rayCount, data.projection.height, "rgb(95, 87, 79)");
+
+    // ...
+
+}
+
+/**
+ * Draw texture
+ * @param {*} x 
+ * @param {*} wallHeight 
+ * @param {*} texturePositionX 
+ * @param {*} texture 
+ */
+function drawTexture(x, wallHeight, texturePositionX, texture) {
+    let yIncrementer = (wallHeight * 2) / texture.height;
+    let y = data.projection.halfHeight - wallHeight;
+
+    for(let i = 0; i < texture.height; i++) {
+        screenContext.strokeStyle = texture.colors[texture.bitmap[i][texturePositionX]];
+        screenContext.beginPath();
+        screenContext.moveTo(x, y);
+        screenContext.lineTo(x, y + yIncrementer);
+        screenContext.stroke();
+        y += yIncrementer;
+    }
+}
+```
