@@ -59,7 +59,7 @@ After discover the wall height, we will get the x coordinate of the texture base
 4. Texture interval offset: `position = position % texture.width`, `position = 304 % 8`, `position = 0`
 5. The column zero `0` of our texture will be used for the strip render
 
-In our code, we will add these lines after get the wall height value:
+In our code, we will add these lines after get the wall height value. The first line is for get the texture that will be processed by the map integer value position. The second line is the calc to discover the x coodinate of the texture:
 
 ```js
 // ...
@@ -76,4 +76,87 @@ let texturePositionX = Math.floor((texture.width * (ray.x + ray.y)) % texture.wi
 // ...
 ```
 
-> Note: Remember that we have to
+> Note: Remember that we have to parse the value to integer because this value will be used to get the color in the texture bitmax (integer matrix). The function we used is `Math.floor()`
+
+After it, we will create the function to draw the texture. The function will have a loop to iterate the texture height and some calcs to divide the texture height to discover the positions to draw the line. The parameters of this function are: 
+
+- `x`: the x-axis coordinate to draw the strip
+- `wallHeight`: To know the strip height
+- `texturePositionX`: The position x of the texture we calculed before
+- `texture`: the texture we got from ray collide
+
+```js
+/**
+ * Draw texture
+ * @param {*} x 
+ * @param {*} wallHeight 
+ * @param {*} texturePositionX 
+ * @param {*} texture 
+ */
+function drawTexture(x, wallHeight, texturePositionX, texture) {
+}
+```
+
+Now, we will define two variables inside the function. The first variable is `yIncrementer` to know what is the value we will increment to our y-axis render cursor. The second is the y cursor that will be used to draw the line.
+
+- `yIncrementer`: This value is calculed based in the `wallHeight`. We have to divide the wall height by the texture height to discover what the value we will increment to our y cursor. Remender we need to multiply the wall height by 2 (two) because the wall height is defined based in the projection halfHeight.
+- `y`: This is the render cursor. We divided the strip by the texture height and we will use this variable to control the position of the lines we need to draw to create our strip.
+
+```js
+/**
+ * Draw texture
+ * @param {*} x 
+ * @param {*} wallHeight 
+ * @param {*} texturePositionX 
+ * @param {*} texture 
+ */
+function drawTexture(x, wallHeight, texturePositionX, texture) {
+    let yIncrementer = (wallHeight * 2) / texture.height;
+    let y = data.projection.halfHeight - wallHeight;
+}
+```
+
+Now we just need to create the loop to iterate the texture height and draw the strip lines usign the cursor. Inside the loop, we need to get the color that will be used for the strip. To get the color, we will check the texture bitmap using the coordinates we have.
+
+```js
+/**
+ * Draw texture
+ * @param {*} x 
+ * @param {*} wallHeight 
+ * @param {*} texturePositionX 
+ * @param {*} texture 
+ */
+function drawTexture(x, wallHeight, texturePositionX, texture) {
+    let yIncrementer = (wallHeight * 2) / texture.height;
+    let y = data.projection.halfHeight - wallHeight;
+
+    for(let i = 0; i < texture.height; i++) {
+        screenContext.strokeStyle = texture.colors[texture.bitmap[i][texturePositionX]];
+    }
+}
+```
+
+All right! The next step is draw the line. Now we have the color, the strip cursor and the incrementer.
+
+```js
+/**
+ * Draw texture
+ * @param {*} x 
+ * @param {*} wallHeight 
+ * @param {*} texturePositionX 
+ * @param {*} texture 
+ */
+function drawTexture(x, wallHeight, texturePositionX, texture) {
+    let yIncrementer = (wallHeight * 2) / texture.height;
+    let y = data.projection.halfHeight - wallHeight;
+
+    for(let i = 0; i < texture.height; i++) {
+        screenContext.strokeStyle = texture.colors[texture.bitmap[i][texturePositionX]];
+        screenContext.beginPath();
+        screenContext.moveTo(x, y);
+        screenContext.lineTo(x, y + yIncrementer);
+        screenContext.stroke();
+        y += yIncrementer;
+    }
+}
+```
