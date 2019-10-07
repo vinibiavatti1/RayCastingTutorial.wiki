@@ -178,7 +178,14 @@ Congratulations! We can text our texture processing now running the code!
 
 ### Result
 
-<img src="https://uploaddeimagens.com.br/images/002/403/186/full/RayCasting_Texture_result_example.png?1570487859" width="400px" height="300" alt="Example of RayCasting with textures on the walls" />
+Scale: 4
+
+<img src="https://uploaddeimagens.com.br/images/002/403/186/full/RayCasting_Texture_result_example.png?1570487859" width="400px" height="300" alt="Example of RayCasting with scale four for projection with textures on the walls" />
+
+Scale: 1
+
+<img src="https://uploaddeimagens.com.br/images/002/403/221/full/RayCasting_Scale_zero_example.png?1570488538" width="400px" height="300" alt="Example of RayCasting with scale one for projection with textures on the walls" />
+
 
 ### Code
 
