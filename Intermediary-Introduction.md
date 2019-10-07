@@ -1,17 +1,19 @@
 ### Tutorial
 
-This is the intermediary tutorial of RayCasting implementation. This tutorial shows you how to create more features and addons for your RayCasting. The pre-requisites for this tutorial is just the knowledge of:
+This is the intermediary tutorial of RayCasting implementation. This tutorial shows you how to create more features and addons for your RayCasting like memory texture processing, scale implementation, etc. The pre-requisites for this tutorial is just the knowledge of:
 
 - Basic tutorial complete
 - Javascript
 - Basic Canvas Programming
 
-### Steps
-
-The steps of this tutorial dont need to be follow like the wiki sequence. The things we will learn are not dependent of the other intermediary tutorial steps. You need to complete the basic tutorial because you have to understand nice the RayCasting code, and this tutorial is based on the basic tutorial project.
+> Note: This tutorial uses the basic tutorial result code. If you didn't complete the basic tutorial, do it before continue.
 
 ### Result
 
-After complete this tutorial, you will have this result example:
+After complete this tutorial, you will have the result example below.
+
+<img src="" />
+
+Good luck! Click in the next page to continue.
 
 - Next: [[Scale]]
