@@ -14,6 +14,7 @@ The projection sizes will be defined using the `scale` new attribute of the scre
 |Projection height|The projection height calculed from the screen scale|Screen height / scale|
 |Projection half width|The half width of projection|Projection width / 2|
 |Projection half height|The half height of projection|Projection height / 2|
+|Screen scale|The scale of the screen|4|
 
 In the code, the attributes are:
 
