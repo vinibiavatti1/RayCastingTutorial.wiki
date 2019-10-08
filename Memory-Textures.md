@@ -184,7 +184,7 @@ Scale: 4
 
 Scale: 1
 
-<img src="https://uploaddeimagens.com.br/images/002/403/221/full/RayCasting_Scale_zero_example.png?1570488538" width="400px" height="300" alt="Example of RayCasting with scale one for projection with textures on the walls" />
+<img src="https://uploaddeimagens.com.br/images/002/404/388/full/RayCasting_Scale_zero_example.png?1570545995" width="400px" height="300" alt="Example of RayCasting with scale one for projection with textures on the walls" />
 
 
 ### Code
