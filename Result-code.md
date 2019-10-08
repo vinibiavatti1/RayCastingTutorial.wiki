@@ -199,3 +199,8 @@ document.addEventListener('keydown', (event) => {
     } 
 });
 ```
+
+You can start the intermediaryt tutorial!
+
+- Next: [[Intermediary Introduction]]
+- Previous: [[Fisheye fix]]
