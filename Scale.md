@@ -14,7 +14,7 @@ The projection sizes will be defined using the `scale` new attribute of the scre
 |Projection height|The projection height calculed from the screen scale|Screen height / scale|
 |Projection half width|The half width of projection|Projection width / 2|
 |Projection half height|The half height of projection|Projection height / 2|
-|Screen scale|The scale of the screen|4|
+|Screen scale|The scale of the screen|1 to n|
 
 In the code, the attributes are:
 
@@ -34,6 +34,8 @@ let data = {
 // ...
 ```
 
+> Note: I this case I used the value 4 (four) to the scale, but you can use the value you want. The value 1 (one) is the best definition.
+
 We use `null` values for the projection because these values will be calculed based on screen attributes. Now, we will make the calcs of the attributes created before. Other thing we will do is define the `incrementAngle` of the rays of RayCasting to consider the projection width.
 
 ```js
@@ -46,12 +48,13 @@ data.projection.halfHeight = data.projection.height / 2;
 data.rayCasting.incrementAngle = data.player.fov / data.projection.width;
 ```
 
-Good! Now, we have to set the scale of the canvas to render the image with the correct size we want. If we dont do this step, the rendered image will have the projection size. In the canvas creation step, we will add the scale configuration to the screen context:
+Good! Now, we have to set the scale of the canvas to render the image with the correct size we want. If we dont do this step, the rendered image will have the projection size. In the canvas creation step, we will add the scale configuration to the screen context. Alson in this step, we will call the `translate` method from the context to set the definition for our lines. It will fix the lines with the scale 1 (one) because the canvas calculates from the half of a pixel to render the lines.
 
 ```js
 // Canvas context
 const screenContext = screen.getContext("2d");
 screenContext.scale(data.screen.scale, data.screen.scale);
+screenContext.translate(0.5, 0.5);
 ```
 
 In the `rayCasting()` function, some parts need to be changed. The first part is the `for` loop of each ray. This loop considers the original width of the screen, but now we have to consider the projection width.
