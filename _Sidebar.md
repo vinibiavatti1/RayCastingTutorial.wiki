@@ -9,8 +9,8 @@
   - [[Game Cycle]]
   - [[RayCasting]]
   - [[Basic Movement]]
-  - [[Fisheye fix]]
-  - [[Result code]]
+  - [[Fisheye Fix]]
+  - [[Result Code]]
 - Intermediary Tutorial
   - [[Intermediary Introduction]]
   - [[Scale]]
