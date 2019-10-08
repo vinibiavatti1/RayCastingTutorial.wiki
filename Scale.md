@@ -95,3 +95,8 @@ function clearScreen() {
     screenContext.clearRect(0, 0, data.projection.width, data.projection.height);
 }
 ```
+
+With our scale done, we can go to the memory texture step.
+
+- Next: [[Memory textures]]
+- Previous: [[Intermediary introduction]]
