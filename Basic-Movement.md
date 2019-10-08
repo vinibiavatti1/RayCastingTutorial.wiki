@@ -179,5 +179,5 @@ document.addEventListener('keydown', (event) => {
 
 Congratulations! Now we can move our player!
 
-- Next: [[Fisheye fix]]
+- Next: [[Fisheye Fix]]
 - Previous: [[RayCasting]]
