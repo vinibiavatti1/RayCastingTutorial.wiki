@@ -56,6 +56,28 @@ let data = {
 }
 ```
 
+The texture is in the position 2 (two) in the `textures` attribute. This means that the identifier for this texture is 2 (two) so, we have to change the map matrix to define this identifier for the walls:
+
+```js
+// Data
+let data = {
+    // ...
+    map: [
+        [2,2,2,2,2,2,2,2,2,2],
+        [2,0,0,0,0,0,0,0,0,2],
+        [2,0,0,0,0,0,0,0,0,2],
+        [2,0,0,2,2,0,2,0,0,2],
+        [2,0,0,2,0,0,2,0,0,2],
+        [2,0,0,2,0,0,2,0,0,2],
+        [2,0,0,2,0,2,2,0,0,2],
+        [2,0,0,0,0,0,0,0,0,2],
+        [2,0,0,0,0,0,0,0,0,2],
+        [2,2,2,2,2,2,2,2,2,2],
+    ],
+    // ...
+}
+```
+
 Check that the data is null. This data will be loaded in the `loadTextures()` function that we will create. After define the texture, three new functions will be created. Check the table below for understand about these functions:
 
 |Function|Description|
@@ -158,6 +180,56 @@ Scale 4:
 Scale 1:
 
 <img src="https://uploaddeimagens.com.br/images/002/407/557/full/RayCasting_scale_1_texture.png?1570637999" alt="Example of RayCasting with textured walls and with scale of 1" width="400" height="300" />
+
+### Code
+
+The entire code of this tutorial is:
+
+```js
+// Start
+window.onload = function() {
+    loadTextures();
+    main();
+}
+
+/**
+ * Load textures
+ */
+function loadTextures() {
+    for(let i = 0; i < data.textures.length; i++) {
+        if(data.textures[i].id) {
+            data.textures[i].data = getTextureData(data.textures[i]);
+        }
+    }
+}
+
+/**
+ * Get texture data
+ * @param {Object} texture 
+ */
+function getTextureData(texture) {
+    let image = document.getElementById(texture.id);
+    let canvas = document.createElement('canvas');
+    canvas.width = texture.width;
+    canvas.height = texture.height;
+    let canvasContext = canvas.getContext('2d');
+    canvasContext.drawImage(image, 0, 0, texture.width, texture.height);
+    let imageData = canvasContext.getImageData(0, 0, texture.width, texture.height).data;
+    return parseImageData(imageData);
+}
+
+/**
+ * Parse image data to a css rgb array
+ * @param {array} imageData 
+ */
+function parseImageData(imageData) {
+    let colorArray = [];
+    for (let i = 0; i < imageData.length; i += 4) {
+        colorArray.push(`rgb(${imageData[i]},${imageData[i + 1]},${imageData[i + 2]})`);
+    }
+    return colorArray;
+}
+```
 
 So now, we can jump to the next tutorial! Awesome!
 
