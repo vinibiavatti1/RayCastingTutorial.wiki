@@ -56,7 +56,7 @@ let data = {
 }
 ```
 
-After it, three new function will be created. Check the table below for understand about these functions:
+Check that the data is null. This data will be loaded in the `loadTextures()` function that we will create. After define the texture, three new functions will be created. Check the table below for understand about these functions:
 
 |Function|Description|
 |---|---|
