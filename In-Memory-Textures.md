@@ -237,3 +237,8 @@ function drawTexture(x, wallHeight, texturePositionX, texture) {
     }
 }
 ```
+
+Well done. The next tutorial will teach how to use external textures.
+
+- Next: [[Textures]]
+- Previous: [[]]
