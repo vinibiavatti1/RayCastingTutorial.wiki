@@ -152,5 +152,26 @@ function drawTexture(x, wallHeight, texturePositionX, texture) {
 
 > Note: To get the index in array from matrix coordinates, we can use the `x + y * matrix.length` formula. This is applied in contexts that we have X and Y coodinates and an 1D array instead of 2D array (matrix).
 
+To avoid the RayCasting running without the image loaded, we will have to put the `main()` function call in the `window.onload()` event. This will guarantee that the algorithm will start after every image get loaded.
 
+```js
+// Start
+window.onload = function() {
+    main();
+}
+```
 
+Well, we can test the code now! This is an example of this implementation:
+
+Scale 4:
+
+<img src="" alt="Example of RayCasting with textured walls and with scale of 4" />
+
+Scale 1:
+
+<img src="" alt="Example of RayCasting with textured walls and with scale of 1" />
+
+So now, we can jump to the next tutorial! Awesome!
+
+- Next: [[]]
+- Previous: [[In Memory Textures]]
