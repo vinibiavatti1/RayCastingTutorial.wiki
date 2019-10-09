@@ -14,7 +14,7 @@
 - Intermediary Tutorial
   - [[Intermediary Introduction]]
   - [[Scale]]
-  - [[Memory Textures]]
+  - [[In Memory Textures]]
   - [[Textures]]
   - [[Intermediary Movement]]
 - Advanced Tutorial
