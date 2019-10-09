@@ -165,11 +165,11 @@ Well, we can test the code now! This is an example of this implementation:
 
 Scale 4:
 
-<img src="" alt="Example of RayCasting with textured walls and with scale of 4" />
+<img src="https://uploaddeimagens.com.br/images/002/407/553/full/RayCasting_scale_4_texture.png?1570637961" alt="Example of RayCasting with textured walls and with scale of 4" width="400" height="300" />
 
 Scale 1:
 
-<img src="" alt="Example of RayCasting with textured walls and with scale of 1" />
+<img src="https://uploaddeimagens.com.br/images/002/407/557/full/RayCasting_scale_1_texture.png?1570637999" alt="Example of RayCasting with textured walls and with scale of 1" width="400" height="300" />
 
 So now, we can jump to the next tutorial! Awesome!
 
