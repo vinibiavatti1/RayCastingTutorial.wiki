@@ -17,7 +17,5 @@
   - [[In Memory Textures]]
   - [[Textures]]
   - [[Intermediary Movement]]
-- Advanced Tutorial
-  - [[Advanced Introduction]]
-  - [[Buffer]]
   - [[Sprites]]
+  - [[Buffer]]
