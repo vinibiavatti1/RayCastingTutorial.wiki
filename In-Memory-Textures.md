@@ -231,7 +231,7 @@ function drawTexture(x, wallHeight, texturePositionX, texture) {
         screenContext.strokeStyle = texture.colors[texture.bitmap[i][texturePositionX]];
         screenContext.beginPath();
         screenContext.moveTo(x, y);
-        screenContext.lineTo(x, y + yIncrementer);
+        screenContext.lineTo(x, y + (yIncrementer + 0.5));
         screenContext.stroke();
         y += yIncrementer;
     }
