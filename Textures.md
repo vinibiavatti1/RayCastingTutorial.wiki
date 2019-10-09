@@ -121,20 +121,7 @@ function parseImageData(imageData) {
 }
 ```
 
-So now, we just need to call the `loadTextures()` before start our RayCasting logic. We can put the function call after the calculated data session:
-
-```js
-// Calculated data
-// ...
-
-// Load textures
-loadTextures();
-
-// Canvas creation
-// ...
-```
-
-Nice! The next thing to do is change the `drawTexture()` function to check if the image is in memory, or if this from file. To check it, again we can check if the texture object has the `id` property. If it has, we will get the color from the `texture.data` property, otherwise we will keep the way we get the colors from in memory textures.
+Nice! The next thing to do is to change the `drawTexture()` function to check if the image is in memory, or if this from file. To check it, again we can check if the texture object has the `id` property. If it has, we will get the color from the `texture.data` property, otherwise we will keep the way we get the colors from in memory textures.
 
 ```js
 function drawTexture(x, wallHeight, texturePositionX, texture) {
@@ -152,11 +139,12 @@ function drawTexture(x, wallHeight, texturePositionX, texture) {
 
 > Note: To get the index in array from matrix coordinates, we can use the `x + y * matrix.length` formula. This is applied in contexts that we have X and Y coodinates and an 1D array instead of 2D array (matrix).
 
-To avoid the RayCasting running without the image loaded, we will have to put the `main()` function call in the `window.onload()` event. This will guarantee that the algorithm will start after every image get loaded.
+To avoid the RayCasting running without the image loaded, we will have to put the `loadTextures()` and `main()` function calls in the `window.onload()` event. This will guarantee that the algorithm will start after every image get loaded.
 
 ```js
 // Start
 window.onload = function() {
+    loadTextures();
     main();
 }
 ```
