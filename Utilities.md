@@ -1,6 +1,6 @@
 ### Utils
 
-To create the RayCasting logic we will use some trigonometry functions like `Math.sin` and `Math.cos`. These functions works with radian values, not degrees. We are using degree values in the attributes so, the first thing to do is to create a function that converts degree values to radian values. We can use the formula below for this:
+To create the RayCasting logic we will use some trigonometry functions like `Math.sin()` and `Math.cos()`. These functions works with radian values, not degrees. We are using degree values in the attributes so, the first thing to do is to create a function that converts degree values to radian values. A [Cross-Multiplication](https://en.wikipedia.org/wiki/Cross-multiplication) as know as _Rule of Three_ can be used for it. This rule can be applied with this formula below:
 
 Formula: `degree * π / 180`
 
