@@ -173,5 +173,5 @@ Scale 1:
 
 So now, we can jump to the next tutorial! Awesome!
 
-- Next: [[]]
+- Next: [[Intermediary Movement]]
 - Previous: [[In Memory Textures]]
