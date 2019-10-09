@@ -1,4 +1,4 @@
-### Memory Textures
+### In Memory Textures
 
 In this step, we will draw the wall based on some texture. This texture will be written inside the code so, it will be an integer matrix, where each number will identifier some color. This is the concept of memory texture. This step is not so hard, but I recommend you to understand about _module_ (%) operator. This operator is used to get the position in some number interval, without the number gets out of the interval bounds.
 
