@@ -8,16 +8,45 @@ The first thing to do is import the image in the HTML DOM. This will guarantee t
 
 Image: `texture.png`
 
-<img src="" alt="The texture will be used for this tutorial"/>
+<img src="https://uploaddeimagens.com.br/images/002/407/491/full/texture.png?1570635186" alt="The texture will be used for this tutorial"/>
 
-The implementation is:
+Put this image on your project folder and load this with this html:
 
 File: `raycasting.html`
 
-```
+```html
 <!-- ... -->
 <body>
     <img id="texture" src="texture.png" style="display: none">
 </body>
 <!-- ... -->
 ```
+
+> Note: We need to hide the image, otherwise every texture we import in out application will appear in the page.
+
+After it, we will define this image in our attributes. The texture session will be used for it too.
+
+```js
+// Data
+let data = {
+    // ...
+    textures: [
+        // ...
+        {
+            width: 16,
+            height: 16,
+            id: "texture",
+            data: null
+        }
+    ]
+}
+```
+
+After it, three new function will be created. Check the table below for understand about these functions:
+
+|Function|Description|
+|---|---|
+|`loadTextures()`|Iterate all textures defined in the `textures` attributes, and load the data of every texture|
+|`getTextureData(texture)`|Get the pixel array of the texture. For it we will need to create a canvas in memory|
+|`parseImageData(imageData)`|This function will transform the pixel array with the css color syntax|
+
