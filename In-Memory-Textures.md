@@ -154,12 +154,14 @@ function drawTexture(x, wallHeight, texturePositionX, texture) {
         screenContext.strokeStyle = texture.colors[texture.bitmap[i][texturePositionX]];
         screenContext.beginPath();
         screenContext.moveTo(x, y);
-        screenContext.lineTo(x, y + yIncrementer);
+        screenContext.lineTo(x, y + (yIncrementer + 0.5));
         screenContext.stroke();
         y += yIncrementer;
     }
 }
 ```
+
+> Note: The plus value '0.5' in the `yIncrementer` is used to draw the line in the entire pixel. HTML5 canvas considers the half of the pixel for drawing. If you remove it, the textures can shows some white pixels after render.
 
 The last thing to do is just change the wall drawer of our `rayCasting()` function to use the `drawTexture()` function. Let's enjoy and change the old colors we used to render the ceiling and floor to better colors. 
 
