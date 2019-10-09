@@ -134,4 +134,23 @@ loadTextures();
 // ...
 ```
 
-Nice! The next thing to do is change the `drawTexture()` function to check if the image
+Nice! The next thing to do is change the `drawTexture()` function to check if the image is in memory, or if this from file. To check it, again we can check if the texture object has the `id` property. If it has, we will get the color from the `texture.data` property, otherwise we will keep the way we get the colors from in memory textures.
+
+```js
+function drawTexture(x, wallHeight, texturePositionX, texture) {
+    // ...
+    for(let i = 0; i < texture.height; i++) {
+        if(texture.id) {
+            screenContext.strokeStyle = texture.data[texturePositionX + i * texture.width];
+        } else {
+            screenContext.strokeStyle = texture.colors[texture.bitmap[i][texturePositionX]];
+        }
+        // ...
+    }
+}
+```
+
+> Note: To get the index in array from matrix coordinates, we can use the `x + y * matrix.length` formula. This is applied in contexts that we have X and Y coodinates and an 1D array instead of 2D array (matrix).
+
+
+
