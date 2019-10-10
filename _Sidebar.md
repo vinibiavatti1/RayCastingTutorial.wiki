@@ -10,7 +10,7 @@
   - [[RayCasting]]
   - [[Basic Movement]]
   - [[Fisheye Fix]]
-  - [[Result Code]]
+  - [[Basic Result Code]]
 - Intermediary Tutorial
   - [[Intermediary Introduction]]
   - [[Scale]]
