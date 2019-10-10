@@ -19,6 +19,8 @@
   - [[Intermediary Movement]]
   - [[Intermediary Collision Detection]]
   - [[Window Focus]]
+  - [[Intermediary Result Code]]
+- Advanced Tutorial
+  - [[Buffer]]
   - [[Background]]
   - [[Sprites]]
-  - [[Buffer]]
