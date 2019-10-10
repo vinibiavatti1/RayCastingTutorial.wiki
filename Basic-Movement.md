@@ -25,7 +25,7 @@ let data = {
     player: {
         // ...
         speed: {
-            movement: 3.0,
+            movement: 0.5,
             rotation: 5.0
         }
     }
@@ -74,20 +74,20 @@ document.addEventListener('keydown', (event) => {
 });
 ```
 
-For the up and down logic, we need to get the `sin` and `cos` of the player angle to discover the player direction and what we need to increment for the player coordinates to move the player. In this step, we will divide the `sin` and `cos` values with the player movement speed.
+For the up and down logic, we need to get the `sin` and `cos` of the player angle to discover the player direction and what we need to increment for the player coordinates to move the player. In this step, we will multiply the `sin` and `cos` values with the player movement speed.
 
 > Note: Dont forget that the `Math.sin()` and `Math.cos()` functions expect radian values so, the angle needs to be converted first.
 
 ```js
 // ...
 if(keyCode === data.key.up) {
-    let playerCos = Math.cos(degreeToRadians(data.player.angle)) / data.player.speed.movement;
-    let playerSin = Math.sin(degreeToRadians(data.player.angle)) / data.player.speed.movement;
+    let playerCos = Math.cos(degreeToRadians(data.player.angle)) * data.player.speed.movement;
+    let playerSin = Math.sin(degreeToRadians(data.player.angle)) * data.player.speed.movement;
     data.player.x += playerCos;
     data.player.y += playerSin;
 } else if(keyCode === data.key.down) {
-    let playerCos = Math.cos(degreeToRadians(data.player.angle)) / data.player.speed.movement;
-    let playerSin = Math.sin(degreeToRadians(data.player.angle)) / data.player.speed.movement;
+    let playerCos = Math.cos(degreeToRadians(data.player.angle)) * data.player.speed.movement;
+    let playerSin = Math.sin(degreeToRadians(data.player.angle)) * data.player.speed.movement;
     data.player.x -= playerCos;
     data.player.y -= playerSin;
 } 
@@ -111,8 +111,8 @@ Caution! We can test our RayCasting now, but the logic of the movement will not 
 ```js
 // ...
 if(keyCode === data.key.up) {
-    let playerCos = Math.cos(degreeToRadians(data.player.angle)) / data.player.speed.movement;
-    let playerSin = Math.sin(degreeToRadians(data.player.angle)) / data.player.speed.movement;
+    let playerCos = Math.cos(degreeToRadians(data.player.angle)) * data.player.speed.movement;
+    let playerSin = Math.sin(degreeToRadians(data.player.angle)) * data.player.speed.movement;
     let newX = data.player.x + playerCos;
     let newY = data.player.y + playerSin;
 
@@ -122,8 +122,8 @@ if(keyCode === data.key.up) {
         data.player.y = newY;
     }
 } else if(keyCode === data.key.down) {
-    let playerCos = Math.cos(degreeToRadians(data.player.angle)) / data.player.speed.movement;
-    let playerSin = Math.sin(degreeToRadians(data.player.angle)) / data.player.speed.movement;
+    let playerCos = Math.cos(degreeToRadians(data.player.angle)) * data.player.speed.movement;
+    let playerSin = Math.sin(degreeToRadians(data.player.angle)) * data.player.speed.movement;
     let newX = data.player.x - playerCos;
     let newY = data.player.y - playerSin;
 
@@ -148,8 +148,8 @@ document.addEventListener('keydown', (event) => {
     let keyCode = event.code;
 
     if(keyCode === data.key.up) {
-        let playerCos = Math.cos(degreeToRadians(data.player.angle)) / data.player.speed.movement;
-        let playerSin = Math.sin(degreeToRadians(data.player.angle)) / data.player.speed.movement;
+        let playerCos = Math.cos(degreeToRadians(data.player.angle)) * data.player.speed.movement;
+        let playerSin = Math.sin(degreeToRadians(data.player.angle)) * data.player.speed.movement;
         let newX = data.player.x + playerCos;
         let newY = data.player.y + playerSin;
 
@@ -159,8 +159,8 @@ document.addEventListener('keydown', (event) => {
             data.player.y = newY;
         }
     } else if(keyCode === data.key.down) {
-        let playerCos = Math.cos(degreeToRadians(data.player.angle)) / data.player.speed.movement;
-        let playerSin = Math.sin(degreeToRadians(data.player.angle)) / data.player.speed.movement;
+        let playerCos = Math.cos(degreeToRadians(data.player.angle)) * data.player.speed.movement;
+        let playerSin = Math.sin(degreeToRadians(data.player.angle)) * data.player.speed.movement;
         let newX = data.player.x - playerCos;
         let newY = data.player.y - playerSin;
 
