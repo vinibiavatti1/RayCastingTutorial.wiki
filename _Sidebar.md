@@ -18,5 +18,6 @@
   - [[Textures]]
   - [[Intermediary Movement]]
   - [[Intermediary Collision Detection]]
+  - [[Background]]
   - [[Sprites]]
   - [[Buffer]]
