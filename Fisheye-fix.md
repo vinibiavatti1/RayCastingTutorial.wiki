@@ -27,5 +27,5 @@ let wallHeight = Math.floor(data.projection.halfHeight / distance);
 
 After this fix, you can check the result running the code fixed.
 
-- Next: [[Result Code]]
+- Next: [[Basic Result Code]]
 - Previous: [[Basic Movement]]
