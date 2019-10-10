@@ -146,7 +146,7 @@ function main() {
         clearProjection();
         movePlayer();
         rayCasting();
-    }, 30);
+    }, data.render.delay);
 }
 ```
 
@@ -166,3 +166,105 @@ let data = {
     // ...
 }
 ```
+
+Now, we can test the application. We will check that we can move the player so better.
+
+### Code
+
+This is the full code of this tutorial step:
+
+```js
+/**
+ * Key down check
+ */
+document.addEventListener('keydown', (event) => {
+    let keyCode = event.code;
+
+    if(keyCode === data.key.up.code) {
+        data.key.up.active = true;
+    } 
+    if(keyCode === data.key.down.code) {
+        data.key.down.active = true;
+    } 
+    if(keyCode === data.key.left.code) {
+        data.key.left.active = true;
+    } 
+    if(keyCode === data.key.right.code) {
+        data.key.right.active = true;
+    } 
+});
+
+/**
+ * Key up check
+ */
+document.addEventListener('keyup', (event) => {
+    let keyCode = event.code;
+
+    if(keyCode === data.key.up.code) {
+        data.key.up.active = false;
+    } 
+    if(keyCode === data.key.down.code) {
+        data.key.down.active = false;
+    } 
+    if(keyCode === data.key.left.code) {
+        data.key.left.active = false;
+    } 
+    if(keyCode === data.key.right.code) {
+        data.key.right.active = false;
+    } 
+});
+
+/**
+ * Movement
+ */
+function movePlayer() {
+    if(data.key.up.active) {
+        let playerCos = Math.cos(degreeToRadians(data.player.angle)) * data.player.speed.movement;
+        let playerSin = Math.sin(degreeToRadians(data.player.angle)) * data.player.speed.movement;
+        let newX = data.player.x + playerCos;
+        let newY = data.player.y + playerSin;
+
+        // Collision test
+        if(data.map[Math.floor(newY)][Math.floor(newX)] == 0) {
+            data.player.x = newX;
+            data.player.y = newY;
+        }
+    }
+    if(data.key.down.active) {
+        let playerCos = Math.cos(degreeToRadians(data.player.angle)) * data.player.speed.movement;
+        let playerSin = Math.sin(degreeToRadians(data.player.angle)) * data.player.speed.movement;
+        let newX = data.player.x - playerCos;
+        let newY = data.player.y - playerSin;
+
+        // Collision test
+        if(data.map[Math.floor(newY)][Math.floor(newX)] == 0) {
+            data.player.x = newX;
+            data.player.y = newY;
+        }
+    }
+    if(data.key.left.active) {
+        data.player.angle -= data.player.speed.rotation;
+        data.player.angle %= 360;
+    }
+    if(data.key.right.active) {
+        data.player.angle += data.player.speed.rotation;
+        data.player.angle %= 360;
+    } 
+}
+
+/**
+ * Main loop
+ */
+function main() {
+    setInterval(function() {
+        clearProjection();
+        movePlayer();
+        rayCasting();
+    }, data.render.delay);
+}
+```
+
+Let's go to the next tutorial!
+
+- Next: [[Intermediary Collision Detection]]
+- Previous: [[Textures]]
