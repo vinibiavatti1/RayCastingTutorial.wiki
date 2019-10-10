@@ -79,5 +79,5 @@ Well, we are done! This is an example of the window if no focus:
 
 The next tutorial is near. Lets go!
 
-- Next: [[]]
-- Previous: [[]]
+- Next: [[Intermediary Result Code]]
+- Previous: [[Intermediary Collision Detection]]
