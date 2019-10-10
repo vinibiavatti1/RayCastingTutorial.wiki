@@ -119,6 +119,21 @@ function movePlayer() {
 }
 ```
 
+A new correction we will do in this function is validate the player angle interval. The angle in degrees has a fixed interval from 1 to 360. This needs to be checked in the left or right movements. When the angle overflows tha angle interval it needs to be corrected. To keep the value inside the interval we will use the module (%) operator.
+
+```js
+// ...
+if(data.key.left.active) {
+    data.player.angle -= data.player.speed.rotation;
+    data.player.angle %= 360;
+}
+if(data.key.right.active) {
+    data.player.angle += data.player.speed.rotation;
+    data.player.angle %= 360;
+}
+// ...
+```
+
 This function will be called in the main loop of our application before the RayCasting render function. This will update the player coordinates for every loop cicle. 
 
 ```js
