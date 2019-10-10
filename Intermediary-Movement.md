@@ -29,6 +29,7 @@ let data = {
         }
     }
     // ...
+}
 ```
 
 After define the attributes, we will change the logic of our `keydown` event function. This event will just active the pressed key. Note that we will change the `if` instruction to not consider `else`.
@@ -146,5 +147,22 @@ function main() {
         movePlayer();
         rayCasting();
     }, 30);
+}
+```
+
+If we test the application now, we will discover that the player will be moved so fast! It is because for every loop interation we are processing the player movement. It is not just in the event time. To change it, we will just change the player speed.
+
+```js
+// Data
+let data = {
+    // ...
+    player: {
+        // ...
+        speed: {
+            movement: 0.05,
+            rotation: 3.0
+        }
+    }
+    // ...
 }
 ```
