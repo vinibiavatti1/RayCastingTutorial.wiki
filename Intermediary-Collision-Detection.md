@@ -157,5 +157,5 @@ function movePlayer() {
 
 Thanks! se you in the next tutorial!
 
-- Next: [[Background]]
+- Next: [[Window Focus]]
 - Previous: [[Intermediary Movement]]
