@@ -18,6 +18,5 @@
   - [[Textures]]
   - [[Intermediary Movement]]
   - [[Intermediary Collision Detection]]
-  - [[Wall Slide]]
   - [[Sprites]]
   - [[Buffer]]
