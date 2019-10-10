@@ -75,7 +75,7 @@ function renderFocusLost() {
 
 Well, we are done! This is an example of the window if no focus:
 
-<img src="https://uploaddeimagens.com.br/images/002/411/497/full/RayCasting_focus_lost_example.png?1570744720" alt="" />
+<img src="https://uploaddeimagens.com.br/images/002/411/497/full/RayCasting_focus_lost_example.png?1570744720" alt="RayCasting screen with focus lost example" width="400" height="300" />
 
 The next tutorial is near. Lets go!
 
