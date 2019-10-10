@@ -21,6 +21,7 @@
   - [[Window Focus]]
   - [[Intermediary Result Code]]
 - Advanced Tutorial
+  - [[Advanced Introduction]]
   - [[Buffer]]
   - [[Background]]
   - [[Sprites]]
