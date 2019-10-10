@@ -17,4 +17,4 @@ After complete this tutorial, you will have the result example below.
 Good luck! Click in the next page to continue.
 
 - Next: [[Scale]]
-- Previous: [[Result code]]
+- Previous: [[Basic Result code]]
