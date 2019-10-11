@@ -157,6 +157,16 @@ function renderBuffer() {
     canvas.getContext('2d').putImageData(data.projection.imageData, 0, 0);
     screenContext.drawImage(canvas, 0, 0);
 }
+
+/**
+ * Main loop
+ */
+function main() {
+    mainLoop = setInterval(function() {
+        // ...
+        renderBuffer();
+    }, data.render.dalay);
+}
 ```
 
 Good! If you run the application now, we will check that the image will be smoothed. To resolve it, we will disable this property of our screen context. The name of this property is `imageSmoothingEnabled`.
@@ -185,6 +195,92 @@ let data = {
 ```
 
 Well done! We finished the buffer step. It is for me one of the most important tutorial steps of the wiki because it is so important for the performance of the rendering. For the next things we will do, this is pre-requisite for a good processing.
+
+### Code
+
+Check the result code of this step below:
+
+```js
+// Buffer
+data.projection.imageData = screenContext.createImageData(data.projection.width, data.projection.height);
+data.projection.buffer = data.projection.imageData.data;
+
+/**
+ * Color object
+ * @param {number} r 
+ * @param {number} g 
+ * @param {number} b 
+ * @param {number} a 
+ */
+function Color(r, g, b, a) {
+    this.r = r;
+    this.g = g;
+    this.b = b;
+    this.a = a;
+}
+
+/**
+ * Draw pixel on buffer
+ * @param {number} x 
+ * @param {number} y 
+ * @param {RGBA Object} color 
+ */
+function drawPixel(x, y, color) {
+    let offset = 4 * (Math.floor(x) + Math.floor(y) * data.projection.width);
+    data.projection.buffer[offset  ] = color.r;
+    data.projection.buffer[offset+1] = color.g;
+    data.projection.buffer[offset+2] = color.b;
+    data.projection.buffer[offset+3] = color.a;
+}
+
+/**
+ * Draw line in the buffer
+ * @param {Number} x 
+ * @param {Number} y1 
+ * @param {Number} y2 
+ * @param {Color} color 
+ */
+function drawLine(x1, y1, y2, color) {
+    for(let y = y1; y < y2; y++) {
+        drawPixel(x1, y, color);
+    }
+}
+
+/**
+ * Main loop
+ */
+function main() {
+    mainLoop = setInterval(function() {
+        clearScreen();
+        movePlayer();
+        rayCasting();
+        renderBuffer();
+    }, data.render.dalay);
+}
+
+/**
+ * Render buffer
+ */
+function renderBuffer() {
+    let canvas = document.createElement('canvas');
+    canvas.width = data.projection.width;
+    canvas.height = data.projection.height;
+    canvas.getContext('2d').putImageData(data.projection.imageData, 0, 0);
+    screenContext.drawImage(canvas, 0, 0);
+}
+
+/**
+ * Parse image data to a css rgb array
+ * @param {array} imageData 
+ */
+function parseImageData(imageData) {
+    let colorArray = [];
+    for (let i = 0; i < imageData.length; i += 4) {
+        colorArray.push(new Color(imageData[i], imageData[i + 1], imageData[i + 2], 255));
+    }
+    return colorArray;
+}
+```
 
 - Next: [[Background]]
 - Previous: [[Advanced Introduction]] 
