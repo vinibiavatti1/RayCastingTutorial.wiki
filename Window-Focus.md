@@ -67,11 +67,11 @@ function renderFocusLost() {
     screenContext.fillRect(0, 0, data.projection.width, data.projection.height);
     screenContext.fillStyle = 'white';
     screenContext.font = '10px Lucida Console';
-    screenContext.fillText('CLICK TO FOCUS',data.projection.halfWidth / 2,data.projection.halfHeight);
+    screenContext.fillText('CLICK TO FOCUS', 37, data.projection.halfHeight);
 }
 ```
 
-> Note: I used `data.projection.halfWidth / 2` to position the text in the middle of the screen but it depends the size of the text and the letter amount it will have. You can use constant values for it in this case.
+> Note: I used `37` value to position the text in the middle of the screen but it depends the size of the text and the letter amount it will have. You can use constant values for align.
 
 Well, we are done! This is an example of the window if no focus:
 
