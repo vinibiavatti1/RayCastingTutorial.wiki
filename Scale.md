@@ -48,7 +48,9 @@ data.projection.halfHeight = data.projection.height / 2;
 data.rayCasting.incrementAngle = data.player.fov / data.projection.width;
 ```
 
-Good! Now, we have to set the scale of the canvas to render the image with the correct size we want. If we dont do this step, the rendered image will have the projection size. In the canvas creation step, we will add the scale configuration to the screen context. Alson in this step, we will call the `translate` method from the context to set the definition for our lines. It will fix the lines with the scale 1 (one) because the canvas calculates from the half of a pixel to render the lines.
+Good! Now, we have to set the scale of the canvas to render the image with the correct size we want. If we dont do this step, the rendered image will have the projection size. In the canvas creation step, we will add the scale configuration to the screen context. Also in this step, we will call the `translate` method from the context to set the definition for our lines. It will fix the lines with the scale 1 (one) because the canvas calculates from the half of a pixel to render the lines.
+
+> **Important**: The `translate` function will fix some pixels when the scale is 1 (one). If you don't use the 1 (one) scale for your implementation, you don't need to set the translate. This can change the pixel rendering and create some borders in the screen. Some draw steps will need to be refactored. In the other tutorials, I used scale 4 (four) for the implementation to guarantee we didn't need to change parts of the code.
 
 ```js
 // Canvas context
