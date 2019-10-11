@@ -35,9 +35,11 @@ Now, we will create the two events we checked before. The first is the `blur` ev
  * Window focus lost event
  */
 window.addEventListener('blur', function(event) {
-    clearInterval(mainLoop);
-    mainLoop = null;
-    renderFocusLost();
+    if(mainLoop != null) {
+        clearInterval(mainLoop);
+        mainLoop = null;
+        renderFocusLost();
+    }
 });
 ```
 
