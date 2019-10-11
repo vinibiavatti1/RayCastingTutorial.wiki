@@ -394,7 +394,7 @@ function renderFocusLost() {
     screenContext.fillRect(0, 0, data.projection.width, data.projection.height);
     screenContext.fillStyle = 'white';
     screenContext.font = '10px Lucida Console';
-    screenContext.fillText('CLICK TO FOCUS', 37,data.projection.halfHeight);
+    screenContext.fillText('CLICK TO FOCUS', 37, data.projection.halfHeight);
 }
 ```
 
