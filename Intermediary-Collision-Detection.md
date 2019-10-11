@@ -155,7 +155,7 @@ function movePlayer() {
 }
 ```
 
-Thanks! se you in the next tutorial!
+Thanks! See you in the next tutorial!
 
 - Next: [[Window Focus]]
 - Previous: [[Intermediary Movement]]
