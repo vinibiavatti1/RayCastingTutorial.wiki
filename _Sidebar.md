@@ -26,3 +26,4 @@
   - [[Background]]
   - [[Sprites]]
   - [[Mode7]]
+  - [[FPS]]
