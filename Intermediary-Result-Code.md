@@ -2,6 +2,12 @@
 
 If you finished the intermediary tutorial you are the best! Check below for the entire code of this tutorial.
 
+### Result
+
+<img src="https://uploaddeimagens.com.br/images/002/407/553/full/RayCasting_scale_4_texture.png?1570637961" alt="Example of RayCasting with textured walls and with scale of 4" width="400" height="300" />
+
+### Code
+
 ```js
 // Data
 let data = {
