@@ -139,3 +139,52 @@ function parseImageData(imageData) {
     return colorArray;
 }
 ```
+
+Now we need to render our buffer in our screen. For this we need to create the last function of this tutorial step called by `renderBuffer()`. This function will be called from the main loop, after all of the process function. If we just draw the buffer directally in the screen, it will not be resized in relation of the scale. To correct this, we will create a canvas in memory and draw the buffer there, and after it, draw this canvas in the screen.
+
+> Note: Create a canvas in memory is necessary because the function we will use to render the buffer image is not a _draw_ function. Just _draw_ functions take the scale for the draws. If we put our image in some canvas first, we will be able to use the `drawImage()` function to take the scale for this draw.
+
+Lets create the function, and create the canvas with the projection dimension. After it, we will get the context of this canvas to use the `putImageData()` function to put our buffered image into the it. After it, we will use the `drawImage()` function of the screen context to draw the canvas generated image.
+
+```js
+/**
+ * Render buffer
+ */
+function renderBuffer() {
+    let canvas = document.createElement('canvas');
+    canvas.width = data.projection.width;
+    canvas.height = data.projection.height;
+    canvas.getContext('2d').putImageData(data.projection.imageData, 0, 0);
+    screenContext.drawImage(canvas, 0, 0);
+}
+```
+
+Good! If you run the application now, we will check that the image will be smoothed. To resolve it, we will disable this property of our screen context. The name of this property is `imageSmoothingEnabled`.
+
+```js
+// Canvas context
+// ...
+screenContext.imageSmoothingEnabled = false;
+```
+
+If we test it, we will discover that the player will move so fast. This is because the buffer implementation gave us performance. To fix it, we will need to change the player speed. Remember you can use values you like for this.
+
+```js
+// Data
+let data = {
+    // ...
+    player: {
+        // ...
+        speed: {
+            movement: 0.02,
+            rotation: 0.7
+        }
+    }
+    // ...
+}
+```
+
+Well done! We finished the buffer step. It is for me one of the most important tutorial steps of the wiki because it is so important for the performance of the rendering. For the next things we will do, this is pre-requisite for a good processing.
+
+- Next: [[Background]]
+- Previous: [[Advanced Introduction]] 
