@@ -25,3 +25,4 @@
   - [[Buffer]]
   - [[Background]]
   - [[Sprites]]
+  - [[Mode7]]
