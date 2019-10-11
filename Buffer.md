@@ -128,7 +128,7 @@ Note that the color of the texture uses the CSS format color. We will need to ch
 
 ```js
 /**
- * Parse image data to a css rgb array
+ * Parse image data to a Color array
  * @param {array} imageData 
  */
 function parseImageData(imageData) {
@@ -270,7 +270,7 @@ function renderBuffer() {
 }
 
 /**
- * Parse image data to a css rgb array
+ * Parse image data to a Color array
  * @param {array} imageData 
  */
 function parseImageData(imageData) {
