@@ -5,8 +5,8 @@ This tutorial has advanced features to optimize and improve our RayCasting logic
 ### Pre-requisites
 
  - Intermediary Tutorial complete
- - Pixel array manipulation
- - Trigonometry
+ - Knowledge of pixel array manipulation
+ - Knowledge of Trigonometry
  - Little knowledge in [Rotation Matrix](https://en.wikipedia.org/wiki/Rotation_matrix) theory
 
 ### Result
