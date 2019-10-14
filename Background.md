@@ -167,9 +167,45 @@ function rayCasting() {
 
 > Note:  I used the constant `data.backgrounds[0]` reference, but we can define some attribute in our `data` object to reference the background that will be used for the current level for example.
 
+### Result
+
 The result of this tutorial step is:
 
 <img src="https://uploaddeimagens.com.br/images/002/419/573/full/RayCasting_with_background.png?1571093021" alt="Result of the RayCasting projection with background" width="400" height="300" />
+
+### Code
+
+This is the full code of this tutorial step:
+
+```js
+/**
+ * Load backgrounds
+ */
+function loadBackgrounds() {
+    for(let i = 0; i < data.backgrounds.length; i++) {
+        if(data.backgrounds[i].id) {
+            data.backgrounds[i].data = getTextureData(data.backgrounds[i]);
+        }
+    }
+}
+
+/**
+ * Draw the background
+ * @param {number} x 
+ * @param {number} y1 
+ * @param {number} y2 
+ * @param {Object} background 
+ */
+function drawBackground(x, y1, y2, background) {
+    let offset = (data.player.angle + x);
+    for(let y = y1; y < y2; y++) {
+        let textureX = Math.floor(offset % background.width);
+        let textureY = Math.floor(y % background.height);
+        let color = background.data[textureX + textureY * background.width];
+        drawPixel(x, y, color); 
+    }
+}
+```
 
 Our RayCasting is getting better for each finished tutorial. Continue like this!
 
