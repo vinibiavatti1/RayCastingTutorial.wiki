@@ -171,7 +171,7 @@ function rayCasting() {
 
 The result of this tutorial step is:
 
-<img src="https://uploaddeimagens.com.br/images/002/419/573/full/RayCasting_with_background.png?1571093021" alt="Result of the RayCasting projection with background" width="400" height="300" />
+<img src="https://uploaddeimagens.com.br/images/002/419/626/full/RayCasting_with_background.png?1571094202" alt="Result of the RayCasting projection with background" width="400" height="300" />
 
 ### Code
 
