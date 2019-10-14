@@ -128,7 +128,7 @@ After it, we need just to get the color from the image data and draw the pixel u
 
 > Note: We have to use the `Math.floor()` function to get the integer result value. If we don't use this, our application will throw an exception when we try to get the pixel of the image.
 
-```
+```js
 /**
  * Draw the background
  * @param {number} x 
@@ -174,4 +174,4 @@ The result of this tutorial step is:
 Our RayCasting is getting better for each finished tutorial. Continue like this!
 
 - Next: [[Sprites]]
-- Previous: [[]]
+- Previous: [[Buffer]]
