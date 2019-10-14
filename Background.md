@@ -9,9 +9,19 @@ Background image height: `120px`
 
 > Note: For the height, we will not use the screen height because we are using a scale for rendering. The height of the image will be the value of the `data.projection.halfHeight` attribute.
 
-I create the image below for the tutorial, but you can create your awn background.
+I created the image below for the tutorial, but you can create your awn background ok?!
 
 File: `background.png`
 
 <img src="https://uploaddeimagens.com.br/images/002/419/528/full/background.png?1571091297" alt="Background RayCasting rendering" />
 
+After get our image, we will need to import this image in our HTML page. For it, we will do the same thing we did to import the textures.
+
+```html
+<!-- ... -->
+<body>
+    <!-- ... -->
+    <img id="background" src="background.png" style="display: none">
+</body>
+<!-- ... -->
+```
