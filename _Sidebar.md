@@ -26,4 +26,5 @@
   - [[Background]]
   - [[Sprites]]
   - [[Mode7]]
+  - [[ZBuffer]]
   - [[FPS]]
