@@ -24,6 +24,3 @@
   - [[Advanced Introduction]]
   - [[Buffer]]
   - [[Background]]
-  - [[Sprites]]
-  - [[ZBuffer]]
-  - [[FPS]]
