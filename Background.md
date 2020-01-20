@@ -209,5 +209,5 @@ function drawBackground(x, y1, y2, background) {
 
 Our RayCasting is getting better for each finished tutorial. Continue like this!
 
-- Next: [[Sprites]]
+- Next: Comming Soon ;)
 - Previous: [[Buffer]]
