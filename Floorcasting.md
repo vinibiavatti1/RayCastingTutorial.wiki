@@ -224,3 +224,7 @@ drawBackground(rayCount, 0, data.projection.halfHeight - wallHeight, data.backgr
 drawTexture(rayCount, wallHeight, texturePositionX, texture);
 drawFloor(rayCount, wallHeight, rayAngle)
 ```
+
+Let's test the result!
+
+<img src='https://github.com/vinibiavatti1/RayCastingTutorial/blob/master/resources/wrong%20floor%20result.png?raw=true' width='400' alt='wrong floorcasting result'>
