@@ -74,12 +74,13 @@ Ok, now lets coding this math part into our Floorcasting code. The first thing i
 function drawFloor(x1, wallHeight, rayAngle) {
     start = data.projection.halfHeight + wallHeight + 1;
     for(y = start; y < data.projection.height; y++) {
+        // Create distance and calculate it
         distance = data.projection.height / (2 * y - data.projection.height)
     }
 }
 ```
 
-Ok, by knowing just the distance is not the enough to get the position of the pixel in the map. We have to discover the location (x, y) of the pixel. To do this, we can get the Cosine and Sine values from the rayAngle to discover the incrementers (direction) to that location. So, before the loop starts, lets define the cos and sin of the ray. And after it, we can just multiply these values with the distance to get the exact location of the casted floor.
+Ok, by knowing just the distance is not the enough to get the position of the pixel in the map. We have to discover the location (x, y) of the pixel. To do this, we can get the Cosine and Sine values from the rayAngle to discover the incrementers (direction) to that location. So, before the loop starts, lets define the cos and sin of the ray. And after it, we can just multiply these values with the distance to get the location of the casted floor.
 
 ```js
 function drawFloor(x1, wallHeight, rayAngle) {
@@ -87,9 +88,32 @@ function drawFloor(x1, wallHeight, rayAngle) {
     directionCos = Math.cos(degreeToRadians(rayAngle))
     directionSin = Math.sin(degreeToRadians(rayAngle))
     for(y = start; y < data.projection.height; y++) {
+        // Create distance and calculate it
         distance = data.projection.height / (2 * y - data.projection.height)
+
+        // Get the tile position
         tilex = distance * directionCos
         tiley = distance * directionSin
+    }
+}
+```
+
+Ok, but it is still not working. We calculated the distance and the position from the zero coords, not relative from the player coords. To offset with the player coords and get the exact location, just sum the tile coords with the player coords. This is necessary because if you are in the 0,0 position in the map, it will work fine, but if you move the player, the position of the floor will be the same, not the real from the player.
+
+```js
+function drawFloor(x1, wallHeight, rayAngle) {
+    start = data.projection.halfHeight + wallHeight + 1;
+    directionCos = Math.cos(degreeToRadians(rayAngle))
+    directionSin = Math.sin(degreeToRadians(rayAngle))
+    for(y = start; y < data.projection.height; y++) {
+        // Create distance and calculate it
+        distance = data.projection.height / (2 * y - data.projection.height)
+
+        // Get the tile position
+        tilex = distance * directionCos
+        tiley = distance * directionSin
+        tilex += data.player.x
+        tiley += data.player.y
     }
 }
 ```
