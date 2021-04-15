@@ -227,4 +227,18 @@ drawFloor(rayCount, wallHeight, rayAngle)
 
 Let's test the result!
 
-<img src='https://github.com/vinibiavatti1/RayCastingTutorial/blob/master/resources/wrong%20floor%20result.png?raw=true' width='400' alt='wrong floorcasting result'>
+<img src='https://github.com/vinibiavatti1/RayCastingTutorial/blob/master/resources/wrong%20floor%20result.png?raw=true' width='600' alt='wrong floorcasting result'>
+
+As you can see there is something going wrong. The first thing is the blank line after the wall. This happens because the routine that fix the "canvas half pixel" in html5. To fix it, we just need to increasse the fixer in the wall drawing function
+
+```js
+function drawTexture(x, wallHeight, texturePositionX, texture) {
+    // ...
+    drawLine(x, y, Math.floor(y + (yIncrementer + 1)), color); // Changed to 1 instead of 0.5
+    // ...
+}
+```
+
+And the other big problem is the fact that the floor looks has some inverted fisheye effect. This happens because we are using the pixel distance without consider the ray angle and the player angle. To fix it, we can use trigonometry. The image bellow shows that the distance used for each pixel is the value of the adjacent side of the right triangle. We have to make the opposite of the (Fisheye fix) in the other tutorial. We have to use the hypotenuse distance of it. So, checking the SOH CAH TOA formulas we can discover that we can use the COS formula again to fix it
+
+IMAGE
