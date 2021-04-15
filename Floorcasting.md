@@ -31,7 +31,39 @@ function drawFloor(x1, wallHeight, rayAngle) {
 }
 ```
 
+So now, we will create the iteration between the pixels:
 
+```js
+function drawFloor(x1, wallHeight, rayAngle) {
+    start = data.projection.halfHeight + wallHeight + 1;
+    for(y = start; y < data.projection.height; y++) {
+    }
+}
+```
+
+Good. Know, I will explain the formula we will use to calculate the distance of each pixel in the projection plane. This formula generates a distance value in the range of the pixel between the half height of the projection and the height of the projection. By knowing that the last pixel will have 1 of distance because this pixel is the closest pixel of the player, and the pixel in the half height on the projection will have the infinite distance, we can make the range using this formula:
+
+Formula: `pixel distance = projection height / (2 * pixel_y - projection height)`
+Code: `distance = data.projection.height / (2 * y - data.projection.height)`
+
+For example, this formula will generate these values for a projection plane with height 20:
+
+```
+height = 20
+
+pixel 11:  10.0
+pixel 12:  5.0
+pixel 13:  3.3333333333333335
+pixel 14:  2.5
+pixel 15:  2.0
+pixel 16:  1.6666666666666667
+pixel 17:  1.4285714285714286
+pixel 18:  1.25
+pixel 19:  1.1111111111111112
+pixel 20:  1.0
+```
+
+> Note: We didn't start to calculate the distance by the first pixel in the projection plane since the pixel in the middle of the height will have infinite distance, and the pixels before this will have negative distancies. The Floorcasting just render the floor, so only the pixels after the rendered wall will be processed (calculations always after the half height of the projection plane)
 
 ```js
 // Draw
