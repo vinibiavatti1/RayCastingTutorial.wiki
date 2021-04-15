@@ -234,7 +234,7 @@ As you can see there is something going wrong. The first thing is the blank line
 ```js
 function drawTexture(x, wallHeight, texturePositionX, texture) {
     // ...
-    drawLine(x, y, Math.floor(y + (yIncrementer + 1)), color); // Changed to 1 instead of 0.5
+    drawLine(x, y, Math.floor(y + (yIncrementer + 2)), color); // Changed to 2 instead of 0.5
     // ...
 }
 ```
@@ -246,5 +246,23 @@ And the other big problem is the fact that the floor looks has some inverted fis
 Like the fisheye correction, lets fix the distance using the SOH CAH TOA formula. The formula we can use to fix is the Cossine formula like below:
 
 ```js
+hypotenuse = x
+angle = 30
+adjacent_side = 10
 
+TODO
+
+// Formula
+COS(angle) = adjacent_side / hypotenuse
+
+// Changing formula to solve the problem
+COS(angle) = adjacent_side / hypotenuse
+30 = 10 / h
+
+COS(angle) * adjacent_side = adjacent_side / hypotenuse * adjacent_side // (Add multiplier)
+
+COS(angle) / adjacent_side = hypotenuse // (Remove redundant)
+
+
+adjacent_side = hypotenuse * COS(angle) // Right!
 ```
