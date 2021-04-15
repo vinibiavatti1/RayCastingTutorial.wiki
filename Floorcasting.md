@@ -162,7 +162,37 @@ color = texture.data[texture_x + texture_y * texture.width];
 drawPixel(x1, y, color)
 ```
 
+To start drawing the floor, lets import the texture like the other parts of the tutorial. For this, I created a new texture array in data object with the floor textures only, and I changed the loadTexture() function to load the floorTextures too. The texture I used to test the FloorCasting is the texture below:
 
+<img src='https://github.com/vinibiavatti1/RayCastingTutorial/blob/master/advanced/test_floor.png?raw=true' alt='floor texture'>
+
+First I added the texture in the HTML file to load this
+
+```html
+<body>
+    <img id="texture" src="texture.png" style="display: none">
+    <img id="background" src="background.png" style="display: none">
+    <img id="tree" src="sprite.png" style="display: none">
+    <img id="floor-texture" src="floor.png" style="display: none;"> <!-- Floor texture -->
+</body>
+```
+
+After add, I changed the data with the new floorTextures array to organize the data of the algorithm
+
+```js
+data = {
+    // ...
+    floorTextures: [
+        {
+            width: 16,
+            height: 16,
+            id: "floor-texture",
+            data: null
+        }
+    ],
+    // ...
+}
+```
 
 ```js
 // Draw
