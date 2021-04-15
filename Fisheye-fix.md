@@ -8,7 +8,24 @@ Based of the first example, we can see the right triangle between player positio
 
 <img width="600" src="https://github.com/vinibiavatti1/RayCastingTutorial/blob/master/resources/shocahtoa.png?raw=true" alt="SOH CAH TOA trigonometry formulas" />
 
-The view to the wall collision is a right triangle. The wrong distance is the "hypotenuse", the angle is the angle ray, and the correct distance is the adjacent side that we need to discover. We have the hypotenuse value and the angle, so we can check the trygonometry formulas to try to find the value we want.
+The view to the wall collision is a right triangle. The wrong distance is the "hypotenuse", the angle is the angle ray, and the correct distance is the adjacent side (that we need to discover). We have the hypotenuse value and the angle, so we can check the trygonometry formulas to try to find the value we want. Checking the SOH CAH TOA formulas, we conclude that we can use the CAH (cosine) formula). For this example, I used some fictitious values.`
+
+```js
+hypotenuse = 10
+angle = 30
+adjacent_side = x
+
+// Formula
+COS(angle) = adjacent_side / hypotenuse
+
+// Changing formula to solve the problem
+COS(angle) = adjacent_side / hypotenuse
+COS(angle) * hypotenuse = adjacent_side / hypotenuse * hypotenuse // (Add multiplier)
+COS(angle) * hypotenuse = adjacent_side // (Remove redundant)
+adjacent_side = hypotenuse * COS(angle) // Right!
+```
+
+NOTE: Remmember to use angles as radians, not arcs (degrees)!
 
 <img width="300" src="https://github.com/vinibiavatti1/RayCastingTutorial/blob/master/resources/fisheye1.png?raw=true" alt="Demonstration of ray casting with distorted view and correct view" />
 
