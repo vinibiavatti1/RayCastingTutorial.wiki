@@ -2,15 +2,15 @@
 
 After we implemented the RayCasting and ran the code, we could check that the walls of the projection were distorted. This occurs because the method to throw the ray that we used starts from player, so the side rays will be more distant then the middle rays. This effect is called _Fisheye_. To corret it, we need to translate the distance of the rays removing the distorted distance in relation of the player. Check the image below for understand:
 
-<img src="https://www.playfuljs.com/images/raycaster-distance.png" alt="Coparing of the fisheye and normal view" />
+<img width="600" src="https://github.com/vinibiavatti1/RayCastingTutorial/blob/master/resources/fisheye.png?raw=true" alt="Coparing of the fisheye and normal view" />
 
 Based of the first example, we can see the right triangle between player position and wall position. The value of the angles needs to be processed to get the correction of the distorted distance. To make it, we can use trigonometry to find the value. Looks the image below:
 
-IMG
+<img width="600" src="https://github.com/vinibiavatti1/RayCastingTutorial/blob/master/resources/shocahtoa.png?raw=true" alt="SOH CAH TOA trigonometry formulas" />
 
 The view to the wall collision is a right triangle. The wrong distance is the "hypotenuse", the angle is the angle ray, and the correct distance is the adjacent side that we need to discover. We have the hypotenuse value and the angle, so we can check the trygonometry formulas to try to find the value we want.
 
-IMG TODO
+<img width="300" src="https://github.com/vinibiavatti1/RayCastingTutorial/blob/master/resources/fisheye1.png?raw=true" alt="Demonstration of ray casting with distorted view and correct view" />
 
 For it, we can use this formula:
 
