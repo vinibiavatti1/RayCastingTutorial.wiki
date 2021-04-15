@@ -14,7 +14,7 @@ For each pixel under the wall until the end of the projection:
 5. Find the color in this texture by the coordinates
 6. Draw the pixel
 
-It will be made for each column in the rendering processor (For each x coordinate). The image bellow explains a little bit about the iteration and the calc to get the distance
+It will be made for each column in the rendering processor (For each x coordinate). The image below explains a little bit about the iteration and the calc to get the distance
 
 <img src="https://github.com/vinibiavatti1/RayCastingTutorial/blob/master/resources/Floorcasting1.png?raw=true" width="500" alt="Floorcasting explanation">
 
@@ -239,7 +239,7 @@ function drawTexture(x, wallHeight, texturePositionX, texture) {
 }
 ```
 
-And the other big problem is the fact that the floor looks has some inverted fisheye effect. This happens because we are using the pixel distance without consider the ray angle and the player angle. To fix it, we can use trigonometry. The image bellow shows that the distance used for each pixel is the value of the adjacent side of the right triangle. We have to make the opposite of the (Fisheye fix) in the other tutorial. We have to use the hypotenuse distance of it. So, checking the SOH CAH TOA formulas we can discover that we can use the COS formula again to fix it
+And the other big problem is the fact that the floor looks has some inverted fisheye effect. This happens because we are using the pixel distance without consider the ray angle and the player angle. To fix it, we can use trigonometry. The image below shows that the distance used for each pixel is the value of the adjacent side of the right triangle. We have to make the opposite of the (Fisheye fix) in the other tutorial. We have to use the hypotenuse distance of it. So, checking the SOH CAH TOA formulas we can discover that we can use the COS formula again to fix it
 
 <img src='https://github.com/vinibiavatti1/RayCastingTutorial/blob/master/resources/Inverse%20fisheye.png?raw=true' alt='Inverse fish eye in floor casting'/>
 
