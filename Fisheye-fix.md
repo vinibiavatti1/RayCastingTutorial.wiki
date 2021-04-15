@@ -4,7 +4,15 @@ After we implemented the RayCasting and ran the code, we could check that the wa
 
 <img src="https://www.playfuljs.com/images/raycaster-distance.png" alt="Coparing of the fisheye and normal view" />
 
-Based of the first example, we can see the right triangle between player position and wall position. The value of the angles needs to be processed to get the correction of the distorted distance. For it, we can use this formula:
+Based of the first example, we can see the right triangle between player position and wall position. The value of the angles needs to be processed to get the correction of the distorted distance. To make it, we can use trigonometry to find the value. Looks the image below:
+
+IMG
+
+The view to the wall collision is a right triangle. The wrong distance is the "hypotenuse", the angle is the angle ray, and the correct distance is the adjacent side that we need to discover. We have the hypotenuse value and the angle, so we can check the trygonometry formulas to try to find the value we want.
+
+IMG TODO
+
+For it, we can use this formula:
 
 Formula: `distance = distorted distance * Math.cos(ray angle - player angle)`
 
