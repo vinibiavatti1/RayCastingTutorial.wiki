@@ -241,4 +241,10 @@ function drawTexture(x, wallHeight, texturePositionX, texture) {
 
 And the other big problem is the fact that the floor looks has some inverted fisheye effect. This happens because we are using the pixel distance without consider the ray angle and the player angle. To fix it, we can use trigonometry. The image bellow shows that the distance used for each pixel is the value of the adjacent side of the right triangle. We have to make the opposite of the (Fisheye fix) in the other tutorial. We have to use the hypotenuse distance of it. So, checking the SOH CAH TOA formulas we can discover that we can use the COS formula again to fix it
 
-IMAGE
+<img src='https://github.com/vinibiavatti1/RayCastingTutorial/blob/master/resources/Inverse%20fisheye.png?raw=true' alt='Inverse fish eye in floor casting'/>
+
+Like the fisheye correction, lets fix the distance using the SOH CAH TOA formula. The formula we can use to fix is the Cossine formula like below:
+
+```js
+
+```
