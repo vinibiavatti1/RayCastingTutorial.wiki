@@ -29,7 +29,7 @@ COS(angle) * hypotenuse = adjacent_side // (Remove redundant)
 adjacent_side = hypotenuse * COS(angle) // Right!
 ```
 
-> Remmember to use angles as radians, not arcs (degrees)!
+> Note: Remmember to use angles as radians, not arcs (degrees)!
 
 Now, we have our formula! But there is a problem. The angle we used is the entire angle (Player angle + ray angle). We have to use just the ray angle to get the correct adjacent side value (correct distance), so, the formula in the code will be:
 
