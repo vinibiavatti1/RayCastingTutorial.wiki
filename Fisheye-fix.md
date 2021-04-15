@@ -12,7 +12,7 @@ These are the trigonometry formulas we can use to discover some trigonometry val
 
 <img width="300" src="https://github.com/vinibiavatti1/RayCastingTutorial/blob/master/resources/fisheye1.png?raw=true" alt="Demonstration of ray casting with distorted view and correct view" />
 
-The view to the wall collision is a right triangle. The wrong distance is the "hypotenuse", the angle is the angle ray, and the correct distance is the adjacent side (that we need to discover). We have the hypotenuse value and the angle, so we can check the trygonometry formulas to try to find the value we want. Checking the SOH CAH TOA formulas, we conclude that we can use the CAH (cosine) formula). For this example, I used some fictitious values.`
+The view to the wall collision is a right triangle. The wrong distance is the "hypotenuse", the angle is the ray angle, and the correct distance is the adjacent side (that we need to discover). We have the hypotenuse value and the angle, so we can check the trygonometry formulas to try to find the value we want. Checking the SOH CAH TOA formulas, we conclude that we can use the CAH (cosine formula). For this example, I used some fictitious values.`
 
 ```js
 hypotenuse = 10
