@@ -24,3 +24,5 @@
   - [[Advanced Introduction]]
   - [[Buffer]]
   - [[Background]]
+  - [[Floorcasting]]
+  - [[Ceilcasting]]
