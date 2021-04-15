@@ -4,4 +4,16 @@ Floorcasting is the name of the technique to draw floors in the Raycasting proje
 
 There are some techniques (vertical strip render, horizontal strip render, etc...) that can be used to render the Floorcasting, but for this tutorial I will use the easiest one that I found (vertical strip render). It is not the best technique since the processing used is not so optimized. 
 
-To make the Floorcasting, we will start to iterate from the next pixel after the wall to the last pixel of the projection. For each pixel, we will calculate the distance of this pixel, and get the coordinates using this distance to discover the tile in the map. With the tile we can find the texture that will be used for this pixel. 
+To make the Floorcasting, we will start to iterate from the next pixel after the wall to the last pixel of the projection. For each pixel, we will calculate the distance of this pixel, and get the coordinates using this distance to discover the tile in the map. With the tile we can find the texture that will be used for this pixel. These steps are:
+
+For each pixel under the wall until the end of the projection:
+1. Calculate the distance of this pixel
+2. Calculate the coordinates by the distance
+3. Find the tile in the map by the coordinates
+4. Get the texture of this tile
+5. Find the color in this texture by the coordinates
+6. Draw the pixel
+
+It will be made for each column in the rendering processor (For each x coordinate)
+
+<img src="https://github.com/vinibiavatti1/RayCastingTutorial/blob/master/resources/Floorcasting1.png?raw=true" width="500" alt="Floorcasting explanation">
