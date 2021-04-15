@@ -250,19 +250,15 @@ hypotenuse = x
 angle = 30
 adjacent_side = 10
 
-TODO
-
 // Formula
 COS(angle) = adjacent_side / hypotenuse
 
 // Changing formula to solve the problem
 COS(angle) = adjacent_side / hypotenuse
-30 = 10 / h
-
-COS(angle) * adjacent_side = adjacent_side / hypotenuse * adjacent_side // (Add multiplier)
-
-COS(angle) / adjacent_side = hypotenuse // (Remove redundant)
-
+COS(angle) * adjacent_side = (adjacent_side / hypotenuse) * adjacent_side // (Add multiplier)
+COS(angle) * adjacent_side = hypotenuse // (Remove redundant)
+(COS(angle) * adjacent_side) / COS(angle) = hypotenuse / COS(angle) // (Add  divider)
+adjacent_side = hypotenuse / COS(angle) // (Remove redundant)
 
 adjacent_side = hypotenuse * COS(angle) // Right!
 ```
