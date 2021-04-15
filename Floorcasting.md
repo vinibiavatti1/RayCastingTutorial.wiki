@@ -44,6 +44,7 @@ function drawFloor(x1, wallHeight, rayAngle) {
 Good. Know, I will explain the formula we will use to calculate the distance of each pixel in the projection plane. This formula generates a distance value in the range of the pixel between the half height of the projection and the height of the projection. By knowing that the last pixel will have 1 of distance because this pixel is the closest pixel of the player, and the pixel in the half height on the projection will have the infinite distance, we can make the range using this formula:
 
 Formula: `pixel distance = projection height / (2 * pixel_y - projection height)`
+
 Code: `distance = data.projection.height / (2 * y - data.projection.height)`
 
 For example, this formula will generate these values for a projection plane with height 20:
@@ -63,7 +64,35 @@ pixel 19:  1.1111111111111112
 pixel 20:  1.0
 ```
 
-> Note: We didn't start to calculate the distance by the first pixel in the projection plane since the pixel in the middle of the height will have infinite distance, and the pixels before this will have negative distancies. The Floorcasting just render the floor, so only the pixels after the rendered wall will be processed (calculations always after the half height of the projection plane)
+> Note: We didn't start to calculate the distance by the first pixel in the projection plane since the pixel in the middle of the height will have infinite distance, and the pixels before this will have negative distancies. The Floorcasting just render the floor, so only the pixels after the rendered wall will be processed (calculations always after the half height of the projection plane).
+
+> Note: These distance values for each pixel will always be the same, so, you can use some in-memory table with these values pre-calculated to save processing.
+
+Ok, now lets coding this math part into our Floorcasting code. The first thing is to calc using the formula:
+
+```js
+function drawFloor(x1, wallHeight, rayAngle) {
+    start = data.projection.halfHeight + wallHeight + 1;
+    for(y = start; y < data.projection.height; y++) {
+        distance = data.projection.height / (2 * y - data.projection.height)
+    }
+}
+```
+
+Ok, by knowing just the distance is not the enough to get the position of the pixel in the map. We have to discover the location (x, y) of the pixel. To do this, we can get the Cosine and Sine values from the rayAngle to discover the incrementers (direction) to that location. So, before the loop starts, lets define the cos and sin of the ray. And after it, we can just multiply these values with the distance to get the exact location of the casted floor.
+
+```js
+function drawFloor(x1, wallHeight, rayAngle) {
+    start = data.projection.halfHeight + wallHeight + 1;
+    directionCos = Math.cos(degreeToRadians(rayAngle))
+    directionSin = Math.sin(degreeToRadians(rayAngle))
+    for(y = start; y < data.projection.height; y++) {
+        distance = data.projection.height / (2 * y - data.projection.height)
+        tilex = distance * directionCos
+        tiley = distance * directionSin
+    }
+}
+```
 
 ```js
 // Draw
