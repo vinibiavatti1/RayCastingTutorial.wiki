@@ -141,13 +141,28 @@ function drawFloor(x1, wallHeight, rayAngle) {
         if(!texture) {
             continue
         }
-
-        // 
     }
 }
 ```
 
-After get the tile, we can discover
+After get the texture, we have to get the color. To get this, we will be sure to keep the values inside the range of the texture using mod (%) and we will multiply the values by the texture size, to repeat by the correct size of the tile in the map. Again, we have to remmember the `Math.floor` to cast the values to integer before get the color. And to finish the Floorcasting, we just need to draw the color into the projection by the x coordinate got from argument and the y coordinate got from the for iterator
+
+> Note: Remmember that the texture color array is not a matrix, so we need to calculate the coordinates position first using: `x + y * width`
+
+```js
+// Get texture
+// ...
+
+// Define texture coords
+texture_x = (Math.floor(tilex * texture.width)) % texture.width
+texture_y = (Math.floor(tiley * texture.height)) % texture.height
+
+// Get pixel color
+color = texture.data[texture_x + texture_y * texture.width];
+drawPixel(x1, y, color)
+```
+
+
 
 ```js
 // Draw
