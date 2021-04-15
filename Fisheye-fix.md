@@ -29,13 +29,12 @@ COS(angle) * hypotenuse = adjacent_side // (Remove redundant)
 adjacent_side = hypotenuse * COS(angle) // Right!
 ```
 
-NOTE: Remmember to use angles as radians, not arcs (degrees)!
+> Remmember to use angles as radians, not arcs (degrees)!
 
+Now, we have our formula! But there is a problem. The angle we used is the entire angle (Player angle + ray angle). We have to use just the ray angle to get the correct adjacent side value (correct distance), so, the formula in the code will be:
 
-
-For it, we can use this formula:
-
-Formula: `distance = distorted distance * Math.cos(ray angle - player angle)`
+Formula: `adjacent side = hypotenuse * COS(player angle - ray angle)`
+Code: `distance = distorted_distance * Math.cos(player_angle - ray_angle)`
 
 This formula will be applied after get the distance in `rayCasting()` function. The code will be:
 
