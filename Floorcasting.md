@@ -118,6 +118,37 @@ function drawFloor(x1, wallHeight, rayAngle) {
 }
 ```
 
+Now we have the correct coords to get the tile in the map. So, let's do that! To get the tile just access the map matrix and get by positions. To get the coords, we have to round our values with `Math.floor()`. After get the tile, we will get the texture of this tile too. For guarantee, we will create a validation to avoid get wrong textures (If I discover the reason of errors here, I will update this part of the tutorial to make correctly).
+
+```js
+function drawFloor(x1, wallHeight, rayAngle) {
+    start = data.projection.halfHeight + wallHeight + 1;
+    directionCos = Math.cos(degreeToRadians(rayAngle))
+    directionSin = Math.sin(degreeToRadians(rayAngle))
+    for(y = start; y < data.projection.height; y++) {
+        // Create distance and calculate it
+        distance = data.projection.height / (2 * y - data.projection.height)
+
+        // Get the tile position
+        tilex = distance * directionCos
+        tiley = distance * directionSin
+        tilex += data.player.x
+        tiley += data.player.y
+        tile = data.map[Math.floor(tiley)][Math.floor(tilex)]
+
+        // Get texture
+        texture = data.floorTextures[tile]
+        if(!texture) {
+            continue
+        }
+
+        // 
+    }
+}
+```
+
+After get the tile, we can discover
+
 ```js
 // Draw
 drawBackground(rayCount, 0, data.projection.halfHeight - wallHeight, data.backgrounds[0]);
