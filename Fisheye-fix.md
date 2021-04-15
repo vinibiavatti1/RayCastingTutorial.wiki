@@ -8,7 +8,7 @@ Based of the first example, we can see the right triangle between player positio
 
 <img width="400" src="https://github.com/vinibiavatti1/RayCastingTutorial/blob/master/resources/shocahtoa.png?raw=true" alt="SOH CAH TOA trigonometry formulas" />
 
-These are the trigonometry formulas we can use to discover some trigonometry values. The situation we have is the same below:
+These are the trigonometry formulas we can use to discover some trigonometry values. The situation we have is the same below (I used some fictional values to help the undertanding the formula later):
 
 <img width="300" src="https://github.com/vinibiavatti1/RayCastingTutorial/blob/master/resources/fisheye1.png?raw=true" alt="Demonstration of ray casting with distorted view and correct view" />
 
