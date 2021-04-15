@@ -14,6 +14,28 @@ For each pixel under the wall until the end of the projection:
 5. Find the color in this texture by the coordinates
 6. Draw the pixel
 
-It will be made for each column in the rendering processor (For each x coordinate)
+It will be made for each column in the rendering processor (For each x coordinate). The image bellow explains a little bit about the iteration and the calc to get the distance
 
 <img src="https://github.com/vinibiavatti1/RayCastingTutorial/blob/master/resources/Floorcasting1.png?raw=true" width="500" alt="Floorcasting explanation">
+
+The first thing to do in the code is to create the function to render the floor, and call this function instead the `drawLine()` function we are calling to render the floor. The function will need as arguments the x coordinate to know witch column in the projection is the target, the wallHeight to know the position for the next pixel until the last pixel of the projection and the rayAngle to calculate the distance and the position of the tile. 
+
+```js
+/**
+ * Floorcasting
+ * @param {*} x1 
+ * @param {*} wallHeight 
+ * @param {*} rayAngle 
+ */
+function drawFloor(x1, wallHeight, rayAngle) {
+}
+```
+
+
+
+```js
+// Draw
+drawBackground(rayCount, 0, data.projection.halfHeight - wallHeight, data.backgrounds[0]);
+drawTexture(rayCount, wallHeight, texturePositionX, texture);
+drawFloor(rayCount, wallHeight, rayAngle)
+```
