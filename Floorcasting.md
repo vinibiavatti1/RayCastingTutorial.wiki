@@ -145,6 +145,8 @@ function drawFloor(x1, wallHeight, rayAngle) {
 }
 ```
 
+> Note: I am getting the texture from the data.floorTextures array that I will create later to store the floor textures
+
 After get the texture, we have to get the color. To get this, we will be sure to keep the values inside the range of the texture using mod (%) and we will multiply the values by the texture size, to repeat by the correct size of the tile in the map. Again, we have to remmember the `Math.floor` to cast the values to integer before get the color. And to finish the Floorcasting, we just need to draw the color into the projection by the x coordinate got from argument and the y coordinate got from the for iterator
 
 > Note: Remmember that the texture color array is not a matrix, so we need to calculate the coordinates position first using: `x + y * width`
@@ -193,6 +195,28 @@ data = {
     // ...
 }
 ```
+
+And after this, lets change the texture loader routine to load the floor textures too
+
+```js
+/**
+ * Load textures
+ */
+function loadTextures() {
+    for(let i = 0; i < data.textures.length; i++) {
+        if(data.textures[i].id) {
+            data.textures[i].data = getTextureData(data.textures[i]);
+        }
+    }
+    for(let i = 0; i < data.floorTextures.length; i++) {
+        if(data.floorTextures[i].id) {
+            data.floorTextures[i].data = getTextureData(data.floorTextures[i]);
+        }
+    }
+}
+```
+
+So nice! Now, we have just to change the `rayCasting()` function to draw the floor, not just a line:
 
 ```js
 // Draw
