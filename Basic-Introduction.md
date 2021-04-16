@@ -15,7 +15,7 @@ The projection will be drawed in the screen, from the left to the right. Every r
 
 For each throwed ray we have to calcule the direction of it to iterate the positions of this ray and find some wall. The initial ray position starts from the player position and follow forward in relation of the FOV (Field of view) of the player.
 
-<img src="https://dev.opera.com/articles/3d-games-with-canvas-and-raycasting-part-1/2d-raycast.png" alt="Image of the RayCasting login in the 2D map matrix" />
+<img src="https://github.com/vinibiavatti1/RayCastingTutorial/blob/master/resources/Raycasting%20projection.png?raw=true" alt="Image of the RayCasting logic in the 2D map matrix" />
 
 ### Steps
 
