@@ -16,7 +16,7 @@ For each pixel under the wall until the end of the projection:
 
 It will be made for each column in the rendering processor (For each x coordinate). The image below explains a little bit about the iteration and the calc to get the distance
 
-<img src="https://github.com/vinibiavatti1/RayCastingTutorial/blob/master/resources/Floorcasting1.png?raw=true" width="500" alt="Floorcasting explanation">
+<img src="https://github.com/vinibiavatti1/RayCastingTutorial/blob/master/resources/Floorcasting2.png?raw=true" width="500" alt="Floorcasting explanation">
 
 The first thing to do in the code is to create the function to render the floor, and call this function instead the `drawLine()` function we are calling to render the floor. The function will need as arguments the x coordinate to know witch column in the projection is the target, the wallHeight to know the position for the next pixel until the last pixel of the projection and the rayAngle to calculate the distance and the position of the tile. 
 
