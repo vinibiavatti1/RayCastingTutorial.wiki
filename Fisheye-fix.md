@@ -6,7 +6,7 @@ After we implemented the RayCasting and ran the code, we could check that the wa
 
 Based of the first example, we can see the right triangle between player position and wall position. The value of the angles needs to be processed to get the correction of the distorted distance. To make it, we can use trigonometry to find the value. Looks the image below:
 
-<img width="400" src="https://github.com/vinibiavatti1/RayCastingTutorial/blob/master/resources/shocahtoa.png?raw=true" alt="SOH CAH TOA trigonometry formulas" />
+<img width="500" src="https://github.com/vinibiavatti1/RayCastingTutorial/blob/master/resources/sohcahtoa.png?raw=true" alt="SOH CAH TOA trigonometry formulas" />
 
 These are the trigonometry formulas we can use to discover some trigonometry values. The situation we have is the same below (I used some fictional values to help the undertanding the formula later):
 
