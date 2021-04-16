@@ -2,7 +2,7 @@
 
 After we implemented the RayCasting and ran the code, we could check that the walls of the projection were distorted. This occurs because the method to throw the ray that we used starts from player, so the side rays will be more distant then the middle rays. This effect is called _Fisheye_. To corret it, we need to translate the distance of the rays removing the distorted distance in relation of the player. Check the image below for understand:
 
-<img width="600" src="https://github.com/vinibiavatti1/RayCastingTutorial/blob/master/resources/fisheye.png?raw=true" alt="Coparing of the fisheye and normal view" />
+<img width="600" src="https://github.com/vinibiavatti1/RayCastingTutorial/blob/master/resources/fisheye%20ex.png?raw=true" alt="Coparing of the fisheye and normal view" />
 
 Based of the first example, we can see the right triangle between player position and wall position. The value of the angles needs to be processed to get the correction of the distorted distance. To make it, we can use trigonometry to find the value. Looks the image below:
 
