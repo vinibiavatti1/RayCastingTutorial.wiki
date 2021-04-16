@@ -334,5 +334,5 @@ function drawFloor(x1, wallHeight, rayAngle) {
 }
 ```
 
-Next: [[Ceilcasting]]
-Previous: [[Background]]
+- Next: [[Ceilcasting]]
+- Previous: [[Background]]
