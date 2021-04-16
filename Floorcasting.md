@@ -43,9 +43,8 @@ function drawFloor(x1, wallHeight, rayAngle) {
 
 Good. Know, I will explain the formula we will use to calculate the distance of each pixel in the projection plane. This formula generates a distance value in the range of the pixel between the half height of the projection and the height of the projection. By knowing that the last pixel will have 1 of distance because this pixel is the closest pixel of the player, and the pixel in the half height on the projection will have the infinite distance, we can make the range using this formula:
 
-Formula: `pixel distance = projection height / (2 * pixel_y - projection height)`
-
-Code: `distance = data.projection.height / (2 * y - data.projection.height)`
+- Formula: `pixel distance = projection height / (2 * pixel_y - projection height)`
+- Code: `distance = data.projection.height / (2 * y - data.projection.height)`
 
 For example, this formula will generate these values for a projection plane with height 20:
 
@@ -264,9 +263,8 @@ adjacent_side = hypotenuse * COS(angle) // Right!
 
 So now, we have the formula. To fix that we just need to apply this for the distance of the pixel. For the angle, we need to remmember that this angle needs to be the angle of the ray, without the angle of the player, so, the code will be:
 
-Formula: `adjacent side = hypotenuse * COS(ray angle - player angle)`
-
-Code: `distance = distance * Math.cos(rayAngle - data.player.angle)`
+- Formula: `adjacent side = hypotenuse * COS(ray angle - player angle)`
+- Code: `distance = distance * Math.cos(rayAngle - data.player.angle)`
 
 Let's add this to the source code!
 
