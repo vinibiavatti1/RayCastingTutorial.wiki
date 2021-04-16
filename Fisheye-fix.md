@@ -24,7 +24,7 @@ COS(angle) = adjacent_side / hypotenuse
 
 // Rotate the formula to solve the problem
 COS(angle) = adjacent_side / hypotenuse
-COS(angle) * hypotenuse = adjacent_side / hypotenuse * hypotenuse // (Add multiplier)
+COS(angle) * hypotenuse = (adjacent_side / hypotenuse) * hypotenuse // (Add multiplier)
 COS(angle) * hypotenuse = adjacent_side // (Remove redundant)
 adjacent_side = hypotenuse * COS(angle) // Right!
 ```
