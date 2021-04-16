@@ -7,7 +7,7 @@
 ### Hovertank 3D
 [Hovertank 3D](https://en.wikipedia.org/wiki/Hovertank_3D) is a vehicular combat game developed by [id Software](https://en.wikipedia.org/wiki/Id_Software). In the game, the player controls Brick Sledge, a mercenary hired by an unknown organization (referred to by the game as the "UFA") to rescue people from cities under the threat of nuclear attack.
 
-<img src="https://upload.wikimedia.org/wikipedia/en/6/6c/Hovertank_3D_screen.png" alt="Image of wolfstein 3D game" width="400px" height="300px"/>
+<img src="https://github.com/vinibiavatti1/RayCastingTutorial/blob/master/resources/hovertank.png?raw=true" alt="Image of wolfstein 3D game" width="400px" height="300px"/>
 
 ### Back Stone: Aliens of Gold
 
