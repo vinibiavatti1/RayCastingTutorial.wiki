@@ -229,7 +229,7 @@ Let's test the result!
 
 <img src='https://github.com/vinibiavatti1/RayCastingTutorial/blob/master/resources/wrong%20floor%20result.png?raw=true' width='600' alt='wrong floorcasting result'>
 
-As you can see there is something going wrong. The first thing is the blank line after the wall. This happens because the routine that fix the "canvas half pixel" in html5. To fix it, we just need to increasse the fixer in the wall drawing function
+As you can see there is something going wrong. The first thing is the blank line after the wall. This happens because the routine that fix the "canvas half pixel" in html5. To fix it, we just need to increase the fixer in the wall drawing function. This avoid that the first pixel that we will check in the Floorcasting is a wall pixel.
 
 ```js
 function drawTexture(x, wallHeight, texturePositionX, texture) {
@@ -289,3 +289,50 @@ Now it is done! I changed the texture to be better, but I recommend the previous
 And the result of our code now is this!
 
 <img src='https://github.com/vinibiavatti1/RayCastingTutorial/blob/master/resources/FloorCasting.png?raw=true' width='600' alt='Floorcasting result'>
+
+The result code for Floorcasting is:
+
+```js
+/**
+ * Floorcasting
+ * @param {*} x1 
+ * @param {*} wallHeight 
+ * @param {*} rayAngle 
+ */
+function drawFloor(x1, wallHeight, rayAngle) {
+    start = data.projection.halfHeight + wallHeight + 1;
+    directionCos = Math.cos(degreeToRadians(rayAngle))
+    directionSin = Math.sin(degreeToRadians(rayAngle))
+    playerAngle = data.player.angle
+    for(y = start; y < data.projection.height; y++) {
+        // Create distance and calculate it
+        distance = data.projection.height / (2 * y - data.projection.height)
+        distance = distance / Math.cos(degreeToRadians(playerAngle) - degreeToRadians(rayAngle))
+
+        // Get the tile position
+        tilex = distance * directionCos
+        tiley = distance * directionSin
+        tilex += data.player.x
+        tiley += data.player.y
+        tile = data.map[Math.floor(tiley)][Math.floor(tilex)]
+        
+        // Get texture
+        texture = data.floorTextures[tile]
+
+        if(!texture) {
+            continue
+        }
+
+        // Define texture coords
+        texture_x = (Math.floor(tilex * texture.width)) % texture.width
+        texture_y = (Math.floor(tiley * texture.height)) % texture.height
+        
+        // Get pixel color
+        color = texture.data[texture_x + texture_y * texture.width];
+        drawPixel(x1, y, color)
+    }
+}
+```
+
+Next: [[Ceilcasting]]
+Previous: [[Background]]
