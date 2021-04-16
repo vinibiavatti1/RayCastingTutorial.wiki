@@ -16,4 +16,4 @@ Many people think that RayTracinng is the same of RayCasting, but the correct co
 
 ### RayTracing
 
-<img src="https://github.com/vinibiavatti1/RayCastingTutorial/blob/master/resources/Raytracing.png?raw=true width="400px" height="300px" alt="RayTracing example" />
+<img src="https://github.com/vinibiavatti1/RayCastingTutorial/blob/master/resources/Raytracing.png?raw=true" width="400px" height="300px" alt="RayTracing example" />
