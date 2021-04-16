@@ -12,8 +12,8 @@ Many people think that RayTracinng is the same of RayCasting, but the correct co
 
 ### RayCasting
 
-<img src="https://andorsaga.files.wordpress.com/2014/01/raycasting.png" width="400px" height="300px" alt="RayCasting example" />
+<img src="https://github.com/vinibiavatti1/RayCastingTutorial/blob/master/resources/raycasting_wolf.png?raw=true" width="400px" height="300px" alt="RayCasting example" />
 
 ### RayTracing
 
-<img src="https://graphics.stanford.edu/courses/cs348b-competition/cs348b-01/bottle/out_whitted_400.jpg" width="400px" height="300px" alt="RayTracing example" />
+<img src="https://github.com/vinibiavatti1/RayCastingTutorial/blob/master/resources/Raytracing.png?raw=true width="400px" height="300px" alt="RayTracing example" />
