@@ -100,5 +100,5 @@ function clearScreen() {
 
 With our scale done, we can go to the memory texture step.
 
-- Next: [[Memory Textures]]
+- Next: [[In Memory Textures]]
 - Previous: [[Intermediary Introduction]]
