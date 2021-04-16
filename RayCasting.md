@@ -2,7 +2,7 @@
 
 This is the most important page of the tutorial. To start our logic, we need to know some concepts with the `player angle`, `player FOV` and `Screen width`. 
 
-The first thing we have to know is that each ray needs to be throwed in relation of the player angle and the field of view (FOV). The player FOV is `60º`, but the player focus is in the middle of the FOV. Because this we have to start the RayCasting in `-30º` of the player angle. For example, if the player angle is `90º`, we have to cast the rays from the `60º` angle to `120º` angle. Check the image below to see the player FOV representation. 
+The first thing we have to know is that each ray needs to be throwed in relation of the player angle and the Field Of View (FOV). The player FOV is `60º`, but the player focus is in the middle of the FOV. Because this we have to start the RayCasting in `-30º` of the player angle. For example, if the player angle is `90º`, we have to cast the rays from the `60º` angle to `120º` angle. Check the image below to see the player FOV representation. 
 
 <img src="https://github.com/vinibiavatti1/RayCastingTutorial/blob/master/resources/FOV2.png?raw=true" alt="Player FOV angle demonstration">
 
