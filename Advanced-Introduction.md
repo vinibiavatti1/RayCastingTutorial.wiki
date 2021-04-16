@@ -12,7 +12,7 @@ This tutorial has advanced features to optimize and improve our RayCasting logic
 
 The result we will have in this tutorial is like the example below:
 
-<img src="https://github.com/vinibiavatti1/RayCastingTutorial/blob/master/resources/FloorCasting.png?raw=true" alt="Result of advance tutorial" />
+<img src="https://github.com/vinibiavatti1/RayCastingTutorial/blob/master/resources/FloorCasting.png?raw=true" width="400" alt="Result of advance tutorial" />
 
 Good luck and have a nice tutorial!
 
