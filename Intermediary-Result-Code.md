@@ -407,4 +407,4 @@ function renderFocusLost() {
 The next tutorial is the advanced. Good luck!
 
 - Next: [[Advanced Introduction]]
-- Previous: [[Window Event]]
+- Previous: [[Window Focus]]
