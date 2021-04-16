@@ -45,7 +45,7 @@ let ray = {
 To discover the next coordinates of the actual ray, we have to calculate this based in the ray angle. For this step, we will use the functions `Math.sin()` and `Math.cos()`. These functions will give to usthe increment values to give for the ray to follow forward. In this step we will use the precision attribute too, to control the interval of each position of the ray. The `sin` and `cos` give us float values, but we can divide these values with the precision to turn these values 
 smaller.
 
-> Note: The higher value of the precision, more checkings will be executed  and more positions the ray will have.
+> Note: The higher value of the precision, more checkings will be executed and more positions the ray will have. We will not use a DDA algorithm that is used to find just the intersections in the grid, to focus making the simpliest way. 
 
 > Note: We need to use the `degreeToRadians()` function in this step because the trigonometry functions work with radians values type.
 
@@ -73,11 +73,9 @@ When the ray collides with some wall, the loop will be stopped and we will have 
 
 For the distance calc we will use the [Pythagoras Theorem](https://en.wikipedia.org/wiki/Pythagorean_theorem). This formula will be used with the player coodinates and the ray coordinates of the wall.
 
-Pythagoras Theorem: `a² + b² = c²`
-
-In our logic: `distance² = (player x - ray x)² + (player y - ray y)²`
-
-In code: `Math.sqrt( Math.pow( data.player.x - ray.x, 2 ) + Math.pow( data.player.y - ray.y, 2 ) );`
+- Pythagoras Theorem: `a² + b² = c²`
+- Formula: `distance² = (player x - ray x)² + (player y - ray y)²`
+- Code: `Math.sqrt( Math.pow( data.player.x - ray.x, 2 ) + Math.pow( data.player.y - ray.y, 2 ) );`
 
 The code will be:
 
