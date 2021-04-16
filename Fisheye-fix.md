@@ -22,7 +22,7 @@ adjacent_side = x
 // Formula
 COS(angle) = adjacent_side / hypotenuse
 
-// Changing formula to solve the problem
+// Rotate the formula to solve the problem
 COS(angle) = adjacent_side / hypotenuse
 COS(angle) * hypotenuse = adjacent_side / hypotenuse * hypotenuse // (Add multiplier)
 COS(angle) * hypotenuse = adjacent_side // (Remove redundant)
