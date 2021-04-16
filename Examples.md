@@ -13,4 +13,4 @@
 
 [Back Stone: Aliens of Gold](https://en.wikipedia.org/wiki/Blake_Stone:_Aliens_of_Gold) is a first-person shooter for MS-DOS created by JAM Productions and published by [Apogee Software](https://en.wikipedia.org/wiki/Apogee_Software). It uses the Wolfenstein 3D game engine while adding features such as floor and ceiling textures.
 
-<img src="https://image.dosgamesarchive.com/screenshots/blake_005.png" alt="Image of Black Stone 3D game" width="400px" height="300px"/>
+<img src="https://github.com/vinibiavatti1/RayCastingTutorial/blob/master/resources/Blakestone.jpg?raw=true" alt="Image of Black Stone 3D game" width="400px" height="300px"/>
