@@ -243,7 +243,7 @@ And the other big problem is the fact that the floor looks has some inverted fis
 
 <img src='https://github.com/vinibiavatti1/RayCastingTutorial/blob/master/resources/Inverse%20fisheye.png?raw=true' alt='Inverse fish eye in floor casting'/>
 
-Like the fisheye correction, lets fix the distance using the SOH CAH TOA formula. The formula we can use to fix is the Cossine formula like below:
+Like the fisheye correction, lets fix the distance using the SOH CAH TOA formula. The formula we can use to fix this is the cossine formula like below:
 
 ```js
 hypotenuse = x
@@ -253,12 +253,31 @@ adjacent_side = 10
 // Formula
 COS(angle) = adjacent_side / hypotenuse
 
-// Changing formula to solve the problem
+// Rotate formula to solve the problem
 COS(angle) = adjacent_side / hypotenuse
 COS(angle) * adjacent_side = (adjacent_side / hypotenuse) * adjacent_side // (Add multiplier)
 COS(angle) * adjacent_side = hypotenuse // (Remove redundant)
 (COS(angle) * adjacent_side) / COS(angle) = hypotenuse / COS(angle) // (Add  divider)
 adjacent_side = hypotenuse / COS(angle) // (Remove redundant)
-
 adjacent_side = hypotenuse * COS(angle) // Right!
+```
+
+So now, we have the formula. To fix that we just need to apply this for the distance of the pixel. For the angle, we need to remmember that this angle needs to be the angle of the ray, without the angle of the player, so, the code will be:
+
+Formula: `adjacent side = hypotenuse * COS(ray angle - player angle)`
+
+Code: `distance = distance * Math.cos(rayAngle - data.player.angle)`
+
+Let's add this to the source code!
+
+```js
+function drawFloor(x1, wallHeight, rayAngle) {
+    // ...
+
+    // Create distance and calculate it
+    distance = data.projection.height / (2 * y - data.projection.height)
+    distance = distance / Math.cos(degreeToRadians(playerAngle) - degreeToRadians(rayAngle)) // Inverse fisheye fix
+
+    // ...
+}
 ```
