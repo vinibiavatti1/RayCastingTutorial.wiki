@@ -84,9 +84,9 @@ The code will be:
 let distance = Math.sqrt(Math.pow(data.player.x - ray.x, 2) + Math.pow(data.player.y - ray.y, 2));
 ```
 
-With the distance we have to define the wall height. The wall height will be used to draw the strip in the canvas. We cannot use the distance directally because we need the reversed value. To bigger distance, smaller strip. To reverse the value we can divide the distance value with the `data.screen.halfHeight`. This value will define the same size for the width, height and length.
+With the distance we have to define the wall height, the wall height will be used to draw the strip in the canvas. We cannot use the distance directally because we need the reversed value. To bigger distance, smaller strip. To reverse the value we can divide the distance value with the `data.screen.halfHeight`. This value will define the same size for the width, height and length.
 
-> Note: The `wallHeight` value will be used to draw the strip in the canvas. The canvas coordinates are represented with an integer type for our case so, we need to converted the value with `Math.floor`. The canvas drawer methods accept float values, but in our case it will not be a good practice.
+> Note: The `wallHeight` value will be used to draw the strip in the canvas. The canvas coordinates are represented with an integer type for our case, so, we need to convert the value with `Math.floor()`. The canvas drawer methods accept float values, but in our case it will not be a good practice.
 
 ```js
 // Wall height
