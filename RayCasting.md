@@ -101,7 +101,7 @@ The wall height will be used to draw the stripes. This step is divided by three 
 
 I recommend to follow this image to create the logic:
 
-<img src="https://uploaddeimagens.com.br/images/002/397/876/full/RayCasting_Strip_Example_Tutorial.png?1570238905" width="500" height="300" alt="Image example of the stripes of RayCasting canvas">
+<img src="https://github.com/vinibiavatti1/RayCastingTutorial/blob/master/resources/stripes.png?raw=true" width="500" height="300" alt="Image example of the stripes of RayCasting canvas">
 
 The colors used for this tutorial can be others. For this tutorial preset colors were used. To be easier, we will use the draw function that we created in the [[Utilities]] tutorial.
 
