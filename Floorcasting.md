@@ -284,7 +284,7 @@ function drawFloor(x1, wallHeight, rayAngle) {
 
 Now it is done! I changed the texture to be better, but I recommend the previous texture to test the result since this has the bordes to help check the position of it in relation of the floor. The next texture is this:
 
-TEXTURE
+<img src='https://github.com/vinibiavatti1/RayCastingTutorial/blob/master/advanced/floor.png?raw=true' alt='Floor texture'>
 
 And the result of our code now is this!
 
