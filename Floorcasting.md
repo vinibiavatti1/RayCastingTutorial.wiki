@@ -165,10 +165,13 @@ drawPixel(x1, y, color)
 
 To start drawing the floor, lets import the texture like the other parts of the tutorial. For this, I created a new texture array in data object with the floor textures only, and I changed the loadTexture() function to load the floorTextures too. The texture I used to test the FloorCasting is the texture below:
 
+Image: `test_floor.png`
+
 <img src='https://github.com/vinibiavatti1/RayCastingTutorial/blob/master/advanced/test_floor.png?raw=true' alt='floor texture'>
 
 First I added the texture in the HTML file to load this
 
+File: `Raycasting.html`
 ```html
 <body>
     <img id="texture" src="texture.png" style="display: none">
@@ -281,6 +284,8 @@ function drawFloor(x1, wallHeight, rayAngle) {
 ```
 
 Now it is done! I changed the texture to be better, but I recommend the previous texture to test the result since this has the bordes to help check the position of it in relation of the floor. The next texture is this:
+
+Image: `floor.png`
 
 <img src='https://github.com/vinibiavatti1/RayCastingTutorial/blob/master/advanced/floor.png?raw=true' alt='Floor texture'>
 
