@@ -257,11 +257,10 @@ COS(angle) = adjacent_side / hypotenuse
 
 // Rotate formula to solve the problem
 COS(angle) = adjacent_side / hypotenuse
-COS(angle) * adjacent_side = (adjacent_side / hypotenuse) * adjacent_side // (Add multiplier)
-COS(angle) * adjacent_side = hypotenuse // (Remove redundant)
-(COS(angle) * adjacent_side) / COS(angle) = hypotenuse / COS(angle) // (Add  divider)
-adjacent_side = hypotenuse / COS(angle) // (Remove redundant)
-adjacent_side = hypotenuse * COS(angle) // Right!
+COS(angle) * hypotenuse = (adjacent_side / hypotenuse) * hypotenuse // (Add multiplier)
+COS(angle) * hypotenuse = adjacent_side // (Remove redundant)
+(COS(angle) * hypotenuse) / COS(angle) = adjacent_side / COS(angle) // (Add  divider)
+hypotenuse = adjacent_side / COS(angle) // (Remove redundant) Right!
 ```
 
 So now, we have the formula. To fix that we just need to apply this for the distance of the pixel. For the angle, we need to remmember that this angle needs to be the angle of the ray, without the angle of the player, so, the code will be:
