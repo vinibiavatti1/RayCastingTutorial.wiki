@@ -292,7 +292,8 @@ And the result of our code now is this!
 
 <img src='https://github.com/vinibiavatti1/RayCastingTutorial/blob/master/resources/FloorCasting.png?raw=true' width='600' alt='Floorcasting result'>
 
-> NOTE: We can use this same logic to render the Ceilcasting. We have only to adapt to the ceil intead of the floor.
+> Note: We can use this same logic to render the *Ceilcasting*. We have only to adapt to the ceil intead of the floor.
+
 
 The result code for Floorcasting is:
 
