@@ -282,6 +282,8 @@ function drawFloor(x1, wallHeight, rayAngle) {
 }
 ```
 
+> Note: We can use this same logic to render the *Ceilcasting*. We have only to adapt to the ceil intead of the floor.
+
 Now it is done! I changed the texture to be better, but I recommend the previous texture to test the result since this has the bordes to help check the position of it in relation of the floor. The next texture is this:
 
 Image: `floor.png`
@@ -291,9 +293,6 @@ Image: `floor.png`
 And the result of our code now is this!
 
 <img src='https://github.com/vinibiavatti1/RayCastingTutorial/blob/master/resources/FloorCasting.png?raw=true' width='600' alt='Floorcasting result'>
-
-> Note: We can use this same logic to render the *Ceilcasting*. We have only to adapt to the ceil intead of the floor.
-
 
 The result code for Floorcasting is:
 
